@@ -1,0 +1,52 @@
+{
+  "language": "Python 3.11.2",
+  "platform": "Linux",
+  "project_shape": "library",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q stridequay example.py",
+  "workflow_checks": [
+    {
+      "workflow_id": "slice_view",
+      "command": "python3 -B example.py slice_view"
+    },
+    {
+      "workflow_id": "opposing_write",
+      "command": "python3 -B example.py opposing_write"
+    },
+    {
+      "workflow_id": "broadcast_output",
+      "command": "python3 -B example.py broadcast_output"
+    },
+    {
+      "workflow_id": "transposed_reshape",
+      "command": "python3 -B example.py transposed_reshape"
+    },
+    {
+      "workflow_id": "sliding",
+      "command": "python3 -B example.py sliding"
+    },
+    {
+      "workflow_id": "indexed_accumulation",
+      "command": "python3 -B example.py indexed_accumulation"
+    },
+    {
+      "workflow_id": "reduction",
+      "command": "python3 -B example.py reduction"
+    },
+    {
+      "workflow_id": "batched_linear",
+      "command": "python3 -B example.py batched_linear"
+    },
+    {
+      "workflow_id": "pad_join",
+      "command": "python3 -B example.py pad_join"
+    },
+    {
+      "workflow_id": "diagonal_write",
+      "command": "python3 -B example.py diagonal_write"
+    }
+  ]
+}

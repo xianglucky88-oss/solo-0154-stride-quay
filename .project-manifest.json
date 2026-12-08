@@ -1,0 +1,443 @@
+{
+  "name": "Stride Quay",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "__init__",
+      "responsibility": "公开 API 导出",
+      "paths": [
+        "stridequay/__init__.py"
+      ]
+    },
+    {
+      "id": "aliasing",
+      "responsibility": "实现 overlap",
+      "paths": [
+        "stridequay/aliasing.py"
+      ]
+    },
+    {
+      "id": "assignment",
+      "responsibility": "实现 assign",
+      "paths": [
+        "stridequay/assignment.py"
+      ]
+    },
+    {
+      "id": "axis",
+      "responsibility": "实现 axis_number",
+      "paths": [
+        "stridequay/axis.py"
+      ]
+    },
+    {
+      "id": "axis_views",
+      "responsibility": "实现 slabs",
+      "paths": [
+        "stridequay/axis_views.py"
+      ]
+    },
+    {
+      "id": "broadcast",
+      "responsibility": "实现 common_shape、broadcast",
+      "paths": [
+        "stridequay/broadcast.py"
+      ]
+    },
+    {
+      "id": "concatenate",
+      "responsibility": "实现 concatenate",
+      "paths": [
+        "stridequay/concatenate.py"
+      ]
+    },
+    {
+      "id": "coordinates",
+      "responsibility": "实现 coordinates、checked_coordinate",
+      "paths": [
+        "stridequay/coordinates.py"
+      ]
+    },
+    {
+      "id": "creation",
+      "responsibility": "实现 tensor",
+      "paths": [
+        "stridequay/creation.py"
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "responsibility": "实现 describe",
+      "paths": [
+        "stridequay/diagnostics.py"
+      ]
+    },
+    {
+      "id": "diagonal",
+      "responsibility": "实现 diagonal",
+      "paths": [
+        "stridequay/diagonal.py"
+      ]
+    },
+    {
+      "id": "elementwise",
+      "responsibility": "实现 map_binary",
+      "paths": [
+        "stridequay/elementwise.py"
+      ]
+    },
+    {
+      "id": "gather",
+      "responsibility": "实现 gather",
+      "paths": [
+        "stridequay/gather.py"
+      ]
+    },
+    {
+      "id": "injectivity",
+      "responsibility": "实现 distinct_addresses",
+      "paths": [
+        "stridequay/injectivity.py"
+      ]
+    },
+    {
+      "id": "layout",
+      "responsibility": "实现 Layout",
+      "paths": [
+        "stridequay/layout.py"
+      ]
+    },
+    {
+      "id": "linear",
+      "responsibility": "实现 linear",
+      "paths": [
+        "stridequay/linear.py"
+      ]
+    },
+    {
+      "id": "materialize",
+      "responsibility": "实现 materialize",
+      "paths": [
+        "stridequay/materialize.py"
+      ]
+    },
+    {
+      "id": "matmul",
+      "responsibility": "实现 matmul",
+      "paths": [
+        "stridequay/matmul.py"
+      ]
+    },
+    {
+      "id": "normalization",
+      "responsibility": "实现 softmax",
+      "paths": [
+        "stridequay/normalization.py"
+      ]
+    },
+    {
+      "id": "padding",
+      "responsibility": "实现 pad",
+      "paths": [
+        "stridequay/padding.py"
+      ]
+    },
+    {
+      "id": "permutation",
+      "responsibility": "实现 permute",
+      "paths": [
+        "stridequay/permutation.py"
+      ]
+    },
+    {
+      "id": "reduction",
+      "responsibility": "实现 sum_axis",
+      "paths": [
+        "stridequay/reduction.py"
+      ]
+    },
+    {
+      "id": "reshape",
+      "responsibility": "实现 reshape",
+      "paths": [
+        "stridequay/reshape.py"
+      ]
+    },
+    {
+      "id": "scatter",
+      "responsibility": "实现 scatter_add",
+      "paths": [
+        "stridequay/scatter.py"
+      ]
+    },
+    {
+      "id": "selector",
+      "responsibility": "实现 expand_selectors",
+      "paths": [
+        "stridequay/selector.py"
+      ]
+    },
+    {
+      "id": "shape",
+      "responsibility": "实现 checked_shape、size",
+      "paths": [
+        "stridequay/shape.py"
+      ]
+    },
+    {
+      "id": "slicing",
+      "responsibility": "实现 select",
+      "paths": [
+        "stridequay/slicing.py"
+      ]
+    },
+    {
+      "id": "span",
+      "responsibility": "实现 occupied_span",
+      "paths": [
+        "stridequay/span.py"
+      ]
+    },
+    {
+      "id": "storage",
+      "responsibility": "实现 Storage",
+      "paths": [
+        "stridequay/storage.py"
+      ]
+    },
+    {
+      "id": "strides",
+      "responsibility": "实现 row_major、is_contiguous",
+      "paths": [
+        "stridequay/strides.py"
+      ]
+    },
+    {
+      "id": "view",
+      "responsibility": "实现 Tensor",
+      "paths": [
+        "stridequay/view.py"
+      ]
+    },
+    {
+      "id": "windows",
+      "responsibility": "实现 windows",
+      "paths": [
+        "stridequay/windows.py"
+      ]
+    },
+    {
+      "id": "writes",
+      "responsibility": "实现 write_values",
+      "paths": [
+        "stridequay/writes.py"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "slice_view",
+      "name": "负步长切片",
+      "entry": "tensor, select, describe",
+      "module_ids": [
+        "selector",
+        "slicing",
+        "layout",
+        "view"
+      ],
+      "steps": [
+        "验证并绑定工作流输入与配置",
+        "有步进的翻转与空切片保留坐标语义"
+      ],
+      "success": "有步进的翻转与空切片保留坐标语义",
+      "failure": "超出边界的切片产生有效空视图",
+      "tension": "负步长起点与空视图偏移需要分别处理",
+      "verification": "python3 -B example.py slice_view"
+    },
+    {
+      "id": "opposing_write",
+      "name": "重叠赋值",
+      "entry": "tensor, assign, select, overlap",
+      "module_ids": [
+        "aliasing",
+        "assignment",
+        "writes",
+        "selector"
+      ],
+      "steps": [
+        "验证并绑定工作流输入与配置",
+        "源值以调用开始时的视图为准"
+      ],
+      "success": "源值以调用开始时的视图为准",
+      "failure": "写入会改变尚未读取的物理单元",
+      "tension": "重叠视图的遍历序会改变无快照结果",
+      "verification": "python3 -B example.py opposing_write"
+    },
+    {
+      "id": "broadcast_output",
+      "name": "广播写入检查",
+      "entry": "tensor, broadcast, map_binary, describe, assign",
+      "module_ids": [
+        "broadcast",
+        "elementwise",
+        "diagnostics",
+        "injectivity"
+      ],
+      "steps": [
+        "验证并绑定工作流输入与配置",
+        "广播零步长可以读并进行逐元素计算"
+      ],
+      "success": "广播零步长可以读并进行逐元素计算",
+      "failure": "广播目的视图拒绝普通逐点赋值",
+      "tension": "多个逻辑位置可指向一个物理地址",
+      "verification": "python3 -B example.py broadcast_output"
+    },
+    {
+      "id": "transposed_reshape",
+      "name": "转置重排",
+      "entry": "tensor, permute, overlap, reshape",
+      "module_ids": [
+        "permutation",
+        "reshape",
+        "layout",
+        "materialize"
+      ],
+      "steps": [
+        "验证并绑定工作流输入与配置",
+        "复制后可重排并保留逻辑展平顺序"
+      ],
+      "success": "复制后可重排并保留逻辑展平顺序",
+      "failure": "不兼容的转置布局无法无复制重排",
+      "tension": "连续逻辑遍历序和物理连续性可能不同",
+      "verification": "python3 -B example.py transposed_reshape"
+    },
+    {
+      "id": "sliding",
+      "name": "滑窗视图",
+      "entry": "tensor, windows, describe, materialize, sum_axis",
+      "module_ids": [
+        "windows",
+        "injectivity",
+        "reduction",
+        "materialize"
+      ],
+      "steps": [
+        "验证并绑定工作流输入与配置",
+        "重叠窗口保留读取顺序并能归约"
+      ],
+      "success": "重叠窗口保留读取顺序并能归约",
+      "failure": "重叠视图不可直接作为普通写入目标",
+      "tension": "窗口重叠与窗口跨度相互独立",
+      "verification": "python3 -B example.py sliding"
+    },
+    {
+      "id": "indexed_accumulation",
+      "name": "索引汇集与散加",
+      "entry": "tensor, gather, scatter_add",
+      "module_ids": [
+        "gather",
+        "scatter",
+        "coordinates",
+        "writes"
+      ],
+      "steps": [
+        "验证并绑定工作流输入与配置",
+        "重复索引累加且非法更新保持原数据"
+      ],
+      "success": "重复索引累加且非法更新保持原数据",
+      "failure": "一个非法索引会使整个更新失败",
+      "tension": "重复目标的归约顺序影响浮点结果",
+      "verification": "python3 -B example.py indexed_accumulation"
+    },
+    {
+      "id": "reduction",
+      "name": "轴归约与归一",
+      "entry": "tensor, softmax, sum_axis, permute",
+      "module_ids": [
+        "reduction",
+        "normalization",
+        "axis",
+        "coordinates"
+      ],
+      "steps": [
+        "验证并绑定工作流输入与配置",
+        "转置视图按逻辑指定轴计算稳定 softmax"
+      ],
+      "success": "转置视图按逻辑指定轴计算稳定 softmax",
+      "failure": "归一总和应在浮点容差内等于一",
+      "tension": "物理邻接方向可能与归约轴不同",
+      "verification": "python3 -B example.py reduction"
+    },
+    {
+      "id": "batched_linear",
+      "name": "批量线性变换",
+      "entry": "tensor, permute, linear",
+      "module_ids": [
+        "linear",
+        "matmul",
+        "permutation",
+        "shape"
+      ],
+      "steps": [
+        "验证并绑定工作流输入与配置",
+        "接受非连续输入并保持预期输出顺序"
+      ],
+      "success": "接受非连续输入并保持预期输出顺序",
+      "failure": "尺寸不匹配应在计算前拒绝",
+      "tension": "逻辑批维与矩阵求和维需要独立解析",
+      "verification": "python3 -B example.py batched_linear"
+    },
+    {
+      "id": "pad_join",
+      "name": "填充与拼接",
+      "entry": "tensor, slabs, concatenate, pad",
+      "module_ids": [
+        "padding",
+        "concatenate",
+        "axis",
+        "shape"
+      ],
+      "steps": [
+        "验证并绑定工作流输入与配置",
+        "拼接遵循轴序且边界填充值可观察"
+      ],
+      "success": "拼接遵循轴序且边界填充值可观察",
+      "failure": "非拼接维不一致则拒绝",
+      "tension": "空分块也占一个输入段位置",
+      "verification": "python3 -B example.py pad_join"
+    },
+    {
+      "id": "diagonal_write",
+      "name": "对角线和布局诊断",
+      "entry": "tensor, diagonal, assign",
+      "module_ids": [
+        "diagonal",
+        "span",
+        "diagnostics",
+        "assignment"
+      ],
+      "steps": [
+        "验证并绑定工作流输入与配置",
+        "写入对角线更新对应母张量元素"
+      ],
+      "success": "写入对角线更新对应母张量元素",
+      "failure": "超出矩形的对角偏移返回空视图",
+      "tension": "跨度交集不保证物理地址交集",
+      "verification": "python3 -B example.py diagonal_write"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "负步长起点与空视图偏移需要分别处理",
+      "重叠视图的遍历序会改变无快照结果",
+      "多个逻辑位置可指向一个物理地址",
+      "连续逻辑遍历序和物理连续性可能不同",
+      "窗口重叠与窗口跨度相互独立",
+      "重复目标的归约顺序影响浮点结果",
+      "物理邻接方向可能与归约轴不同",
+      "逻辑批维与矩阵求和维需要独立解析",
+      "空分块也占一个输入段位置",
+      "跨度交集不保证物理地址交集"
+    ]
+  }
+}
