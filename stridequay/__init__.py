@@ -4,6 +4,15 @@ from .assignment import assign
 from .axis_views import slabs
 from .broadcast import broadcast
 from .concatenate import concatenate
+from .connectivity import (ConnectivityLoss, Edge, Gradient, Grid, LossResult,
+                           bottleneck_connections, bottleneck_connectivity_loss,
+                           bottleneck_loss, build_edges,
+                           compute_bottleneck_connections,
+                           compute_connectivity_loss, connectedness_loss,
+                           connectivity_loss, connectivity_loss_and_grad,
+                           connectivity_mse_loss, connectivity_scores,
+                           connectivity_grid, tiled_connectivity_loss,
+                           widest_path_connections, widest_path_loss)
 from .creation import tensor
 from .diagnostics import describe
 from .diagonal import diagonal

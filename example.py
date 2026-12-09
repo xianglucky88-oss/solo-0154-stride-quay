@@ -4,9 +4,10 @@ from operator import add
 import json
 import sys
 
-from stridequay import (assign, broadcast, concatenate, describe, diagonal, gather, linear,
-                        map_binary, materialize, overlap, pad, permute, reshape, scatter_add,
-                        select, slabs, softmax, sum_axis, tensor, windows)
+from stridequay import (assign, broadcast, concatenate, connectivity_loss, describe,
+                        diagonal, gather, linear, map_binary, materialize, overlap, pad,
+                        permute, reshape, scatter_add, select, slabs, softmax, sum_axis,
+                        tensor, windows)
 
 
 def slice_view():
@@ -112,8 +113,43 @@ def diagonal_write():
     return matrix.values()
 
 
+def connectivity():
+    """Whole-image bottleneck connectivity loss; tiled views match the whole."""
+    H = W = 4
+    D = 2
+    features = tensor((H, W, D), [
+        ((r * 7 + c * 3 + k) % 5 - 2) * 0.5 + 0.1 * (r - c)
+        for r in range(H) for c in range(W) for k in range(D)])
+    pairs = [((0, 0), (3, 3)), ((0, 3), (3, 0)), ((1, 1), (2, 2)),
+             ((0, 1), (3, 2)), ((1, 0), (2, 3))]
+    labels = [1, 0, 1, 0, 1]
+    whole = connectivity_loss(features, pairs=pairs, labels=labels)
+    tiles, origins = [], []
+    for r0 in range(0, H, 2):
+        for c0 in range(0, W, 2):
+            tiles.append(select(features, slice(r0, r0 + 2),
+                                slice(c0, c0 + 2), slice(None)))
+            origins.append((r0, c0))
+    tiled = connectivity_loss(tiles, origins=origins, pairs=pairs, labels=labels)
+    max_score_diff = max(abs(a - b) for a, b in zip(whole.scores, tiled.scores))
+    max_grad_diff = max(abs(tiled.grad.at(r, c, k) - whole.grad.at(r, c, k))
+                        for r in range(H) for c in range(W) for k in range(D))
+    return {
+        'whole_loss': whole.loss,
+        'tiled_loss': tiled.loss,
+        'scores': list(whole.scores),
+        'bottleneck_edges': [list(edge.key) for edge in whole.selected_edges],
+        'tile_origins': origins,
+        'max_score_diff': max_score_diff,
+        'max_grad_diff': max_grad_diff,
+        'grad_at_0_0': [whole.grad.at(0, 0, k) for k in range(D)],
+        'grad_at_3_3': [whole.grad.at(3, 3, k) for k in range(D)],
+    }
+
+
 WORKFLOWS = {work.__name__: work for work in (slice_view, opposing_write, broadcast_output,
-    transposed_reshape, sliding, indexed_accumulation, reduction, batched_linear, pad_join, diagonal_write)}
+    transposed_reshape, sliding, indexed_accumulation, reduction, batched_linear, pad_join,
+    diagonal_write, connectivity)}
 
 if __name__ == '__main__':
     selection = sys.argv[1:]

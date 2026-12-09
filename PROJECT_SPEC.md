@@ -6,7 +6,7 @@
 
 使用 Python 浮点数与进程内储存。布局诊断支持共享区间分析。易混淆的重叠目标会被拒绝，不能直接调用 BLAS 或设备内核。
 
-公开入口为 `overlap`、`assign`、`slabs`、`broadcast`、`concatenate`、`tensor`、`describe`、`diagonal`、`map_binary`、`gather`、`Layout`、`linear`、`materialize`、`matmul`、`softmax`、`pad`、`permute`、`sum_axis`、`reshape`、`scatter_add`、`select`、`Storage`、`Tensor`、`windows`。
+公开入口为 `overlap`、`assign`、`slabs`、`broadcast`、`concatenate`、`tensor`、`describe`、`diagonal`、`map_binary`、`gather`、`Layout`、`linear`、`materialize`、`matmul`、`softmax`、`pad`、`permute`、`sum_axis`、`reshape`、`scatter_add`、`select`、`Storage`、`Tensor`、`windows`、`connectivity_loss`、`connectivity_scores`、`ConnectivityLoss`、`bottleneck_connections`。
 
 ## 生产工作流
 
@@ -60,6 +60,11 @@
 可通过 `python3 -B example.py diagonal_write` 执行。写入对角线更新对应母张量元素。
 边界与不变量。超出矩形的对角偏移返回空视图。跨度交集不保证物理地址交集。
 
+### 整图连通损失
+
+可通过 `python3 -B example.py connectivity` 执行。切块视图与整图给出相同损失、连通分数、瓶颈边与梯度。
+边界与不变量。横竖邻接（含跨块接缝）以特征内积为边分数；同分边按端点原图行列坐标键定序；连通分数取最强路径瓶颈边分数；MSE 梯度只归属获选瓶颈边两端的原始特征。改变切块或张量视图布局后结果与整图训练一致。
+
 ## 源码职责
 
 - `stridequay/__init__.py`。公开 API 导出。
@@ -70,6 +75,7 @@
 - `stridequay/broadcast.py`。实现 common_shape、broadcast。
 - `stridequay/concatenate.py`。实现 concatenate。
 - `stridequay/coordinates.py`。实现 coordinates、checked_coordinate。
+- `stridequay/connectivity.py`。实现 connectivity_loss、connectivity_scores、ConnectivityLoss、bottleneck_connections。
 - `stridequay/creation.py`。实现 tensor。
 - `stridequay/diagnostics.py`。实现 describe。
 - `stridequay/diagonal.py`。实现 diagonal。
