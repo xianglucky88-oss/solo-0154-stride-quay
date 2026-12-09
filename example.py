@@ -8,7 +8,6 @@ from stridequay import (assign, broadcast, concatenate, describe, diagonal, gath
                         map_binary, materialize, overlap, pad, permute, reshape, scatter_add,
                         select, slabs, softmax, sum_axis, tensor, windows)
 
-
 def slice_view():
     data = tensor((2, 3), range(6))
     view = select(data, None, Ellipsis, slice(None, None, -1))
@@ -112,8 +111,54 @@ def diagonal_write():
     return matrix.values()
 
 
+def beam_distributed():
+    """Distributed complex beamforming learned from per-endpoint calibration frames.
+
+    Runs the full invariant demo (closed-form constrained weights, reference
+    reconstruction MSE, finite-difference-checked spectrum gradients,
+    partition equivalence and frame-count-independent exchange) and returns a
+    compact JSON-safe summary.  Implementation: ``stridequay.beamforming``;
+    detailed report: ``beam_example.py``.
+    """
+    import beam_example
+
+    report = beam_example.run_demo()
+    assert report["all_passed"], report["failures"]
+    checks = report["checks"]
+    fd_detail = checks["gradients_match_finite_differences"]["detail"]
+    recon_detail = checks["reconstruction_mse"]["detail"]
+    partition_summary = {}
+    for mode, detail in report["partitions"].items():
+        partition_summary[mode] = {
+            key: detail[key] for key in (
+                "passed", "weight_max_diff", "grad_calibration_max_diff",
+                "grad_mixed_max_diff", "mse_abs_diff", "local_slice_max_diff",
+                "comm_scalar_cells")}
+    return {
+        "all_passed": True,
+        "config": report["scenario"],
+        "unit_response_max_residual":
+            checks["unit_response"]["detail"]["max_abs_aHw_minus_1"],
+        "calibration_loss_mean":
+            checks["closed_form_optimality"]["detail"]["calibration_loss_mean"],
+        "reconstruction": {
+            "learned_mse": recon_detail["learned_mse"],
+            "delay_sum_mse": recon_detail["delay_sum_mse"],
+            "improvement_factor_vs_delay_sum":
+                recon_detail["improvement_factor_vs_delay_sum"]},
+        "gradient_fd_max_abs_error": {
+            "mixed": fd_detail["grad_mixed_fd_max_abs_error"],
+            "calibration": fd_detail["grad_calibration_fd_max_abs_error"]},
+        "partitions": partition_summary,
+        "communication_scaling": report["communication_scaling"],
+        "framing_dft_peak_bin": checks["framing_dft_peak"]["detail"]["peak_bin"],
+        "time_domain_mse": checks["time_domain_end_to_end"]["detail"]["reconstruction_mse"],
+    }
+
+
 WORKFLOWS = {work.__name__: work for work in (slice_view, opposing_write, broadcast_output,
-    transposed_reshape, sliding, indexed_accumulation, reduction, batched_linear, pad_join, diagonal_write)}
+    transposed_reshape, sliding, indexed_accumulation, reduction, batched_linear,
+    pad_join, diagonal_write, beam_distributed)}
 
 if __name__ == '__main__':
     selection = sys.argv[1:]
