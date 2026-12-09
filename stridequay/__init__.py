@@ -15,9 +15,11 @@ from .materialize import materialize
 from .matmul import matmul
 from .normalization import softmax
 from .padding import pad
+from .partition import Partition
 from .permutation import permute
 from .reduction import sum_axis
 from .reshape import reshape
+from .ridge import RidgeModel, Scores, fit, score
 from .scatter import scatter_add
 from .slicing import select
 from .storage import Storage

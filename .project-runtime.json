@@ -47,6 +47,10 @@
     {
       "workflow_id": "diagonal_write",
       "command": "python3 -B example.py diagonal_write"
+    },
+    {
+      "workflow_id": "federated_ridge",
+      "command": "python3 -B example.py federated_ridge"
     }
   ]
 }

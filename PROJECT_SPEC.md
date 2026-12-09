@@ -6,7 +6,7 @@
 
 使用 Python 浮点数与进程内储存。布局诊断支持共享区间分析。易混淆的重叠目标会被拒绝，不能直接调用 BLAS 或设备内核。
 
-公开入口为 `overlap`、`assign`、`slabs`、`broadcast`、`concatenate`、`tensor`、`describe`、`diagonal`、`map_binary`、`gather`、`Layout`、`linear`、`materialize`、`matmul`、`softmax`、`pad`、`permute`、`sum_axis`、`reshape`、`scatter_add`、`select`、`Storage`、`Tensor`、`windows`。
+公开入口为 `overlap`、`assign`、`slabs`、`broadcast`、`concatenate`、`tensor`、`describe`、`diagonal`、`map_binary`、`gather`、`Layout`、`linear`、`materialize`、`matmul`、`softmax`、`pad`、`Partition`、`permute`、`RidgeModel`、`fit`、`score`、`sum_axis`、`reshape`、`scatter_add`、`select`、`Storage`、`Tensor`、`windows`。
 
 ## 生产工作流
 
@@ -55,6 +55,11 @@
 可通过 `python3 -B example.py pad_join` 执行。拼接遵循轴序且边界填充值可观察。
 边界与不变量。非拼接维不一致则拒绝。空分块也占一个输入段位置。
 
+### 分端加权岭回归
+
+可通过 `python3 -B example.py federated_ridge` 执行。各端独立重排行仍与集中拟合得到同一模型。
+边界与不变量。全批共用截距免于惩罚，系数按特征标识归属。样本标识对齐行、特征标识对齐列。缺失或重复的特征标识应在计算前拒绝。新批次可重新分列，同一模型给出的分数仍按样本对应。
+
 ### 对角线和布局诊断
 
 可通过 `python3 -B example.py diagonal_write` 执行。写入对角线更新对应母张量元素。
@@ -80,6 +85,8 @@
 - `stridequay/linear.py`。实现 linear。
 - `stridequay/materialize.py`。实现 materialize。
 - `stridequay/matmul.py`。实现 matmul。
+- `stridequay/partition.py`。实现 Partition、normalize、sample_order。
+- `stridequay/ridge.py`。实现 fit、score、RidgeModel。
 - `stridequay/normalization.py`。实现 softmax。
 - `stridequay/padding.py`。实现 pad。
 - `stridequay/permutation.py`。实现 permute。
@@ -98,4 +105,4 @@
 
 ## 验证边界
 
-编译检查和十条生产工作流基于公开 API。工作流内的有限输入和断言用于本地复现。
+编译检查和十一条生产工作流基于公开 API。工作流内的有限输入和断言用于本地复现。

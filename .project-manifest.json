@@ -115,6 +115,13 @@
       ]
     },
     {
+      "id": "partition",
+      "responsibility": "实现 Partition、normalize、sample_order",
+      "paths": [
+        "stridequay/partition.py"
+      ]
+    },
+    {
       "id": "materialize",
       "responsibility": "实现 materialize",
       "paths": [
@@ -154,6 +161,13 @@
       "responsibility": "实现 sum_axis",
       "paths": [
         "stridequay/reduction.py"
+      ]
+    },
+    {
+      "id": "ridge",
+      "responsibility": "实现 fit、score、RidgeModel",
+      "paths": [
+        "stridequay/ridge.py"
       ]
     },
     {
@@ -424,6 +438,24 @@
       "failure": "超出矩形的对角偏移返回空视图",
       "tension": "跨度交集不保证物理地址交集",
       "verification": "python3 -B example.py diagonal_write"
+    },
+    {
+      "id": "federated_ridge",
+      "name": "分端加权岭回归",
+      "entry": "Partition, fit, score",
+      "module_ids": [
+        "partition",
+        "ridge",
+        "view"
+      ],
+      "steps": [
+        "验证并绑定工作流输入与配置",
+        "各端独立重排行仍与集中拟合得到同一模型"
+      ],
+      "success": "各端独立重排行仍与集中拟合得到同一模型",
+      "failure": "缺失或重复的特征标识应在计算前拒绝",
+      "tension": "样本标识对齐行、特征标识对齐列，均与存储顺序无关",
+      "verification": "python3 -B example.py federated_ridge"
     }
   ],
   "complexity": {
@@ -437,7 +469,8 @@
       "物理邻接方向可能与归约轴不同",
       "逻辑批维与矩阵求和维需要独立解析",
       "空分块也占一个输入段位置",
-      "跨度交集不保证物理地址交集"
+      "跨度交集不保证物理地址交集",
+      "样本与特征标识对齐同时消除重排行与重新分列的影响"
     ]
   }
 }

@@ -4,9 +4,10 @@ from operator import add
 import json
 import sys
 
-from stridequay import (assign, broadcast, concatenate, describe, diagonal, gather, linear,
-                        map_binary, materialize, overlap, pad, permute, reshape, scatter_add,
-                        select, slabs, softmax, sum_axis, tensor, windows)
+from stridequay import (Partition, assign, broadcast, concatenate, describe, diagonal, fit,
+                        gather, linear, map_binary, materialize, overlap, pad, permute,
+                        reshape, scatter_add, score, select, slabs, softmax, sum_axis, tensor,
+                        windows)
 
 
 def slice_view():
@@ -112,8 +113,49 @@ def diagonal_write():
     return matrix.values()
 
 
+def federated_ridge():
+    samples = ('s0', 's1', 's2', 's3', 's4')
+    features = ('f1', 'f2', 'f3', 'f4')
+    rows = ([1, 2, 3, 4], [2, 1, 0, 1], [0, 3, 1, 2], [1, 0, 2, 0], [3, 1, -1, 2])
+    targets = {'s0': 5, 's1': 3, 's2': 4, 's3': 2, 's4': 7}
+    weights = {'s0': 1, 's1': 2, 's2': 1, 's3': 1, 's4': 1.5}
+
+    def block(columns, feature_ids, order):
+        values = [rows[position][column] for position in order for column in columns]
+        return Partition(tensor((len(order), len(columns)), values),
+                         tuple(feature_ids), tuple(samples[position] for position in order))
+
+    # A central fit sees every feature in one block.
+    central = fit(block(range(4), features, range(5)), targets, weights, penalty=1.0)
+    # Each party reorders its own rows and columns independently.
+    split = fit([block([1, 0], (features[1], features[0]), (3, 1, 4, 0, 2)),
+                 block([3, 2], (features[3], features[2]), (2, 4, 1, 3, 0))],
+                targets, weights, penalty=1.0)
+    assert central.intercept == split.intercept
+    assert central.coefficients == split.coefficients
+
+    # A fresh batch's features are re-partitioned; scores stay tied to samples.
+    batch = ([10, 20, 30, 40], [1, 2, 3, 4], [4, 3, 2, 1])
+    new_samples = ('t0', 't1', 't2')
+
+    def new_block(columns, feature_ids, order):
+        values = [batch[position][column] for position in order for column in columns]
+        return Partition(tensor((3, len(columns)), values),
+                         tuple(feature_ids), tuple(new_samples[position] for position in order))
+
+    central_scores = score(central, new_block(range(4), features, (0, 1, 2)))
+    repartitioned = score(split, [new_block([1, 3], (features[1], features[3]), (2, 0, 1)),
+                                  new_block([2, 0], (features[2], features[0]), (1, 2, 0))],
+                          order=new_samples)
+    assert [central_scores[sample] for sample in new_samples] == list(repartitioned)
+    assert repartitioned['t1'] == central_scores['t1']
+    return {'intercept': central.intercept,
+            'coefficients': {name: central.coefficients[name] for name in features},
+            'scores': {sample: repartitioned[sample] for sample in new_samples}}
+
+
 WORKFLOWS = {work.__name__: work for work in (slice_view, opposing_write, broadcast_output,
-    transposed_reshape, sliding, indexed_accumulation, reduction, batched_linear, pad_join, diagonal_write)}
+    transposed_reshape, sliding, indexed_accumulation, reduction, batched_linear, pad_join, diagonal_write, federated_ridge)}
 
 if __name__ == '__main__':
     selection = sys.argv[1:]
