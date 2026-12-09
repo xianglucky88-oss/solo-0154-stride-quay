@@ -1,10 +1,39 @@
+# Python bytecode and package builds
 __pycache__/
 *.py[cod]
+*$py.class
+build/
+dist/
+.eggs/
+*.egg-info/
+*.egg
+*.whl
+
+# Native compiler and linker output
+*.o
+*.obj
+*.lo
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.out
+*.dSYM/
+cmake-build-*/
+
+# Local virtual environments and dotenv files
 .venv/
-.DS_Store
+venv/
+ENV/
 .env
 .env.*
+*.env
+*.env.*
 .envrc
+.envrc.*
 .direnv/
 !.env.example
 !.env.sample
@@ -12,3 +41,23 @@ __pycache__/
 !.env.*.example
 !.env.*.sample
 !.env.*.template
+!*.env.example
+!*.env.sample
+!*.env.template
+!*.env.*.example
+!*.env.*.sample
+!*.env.*.template
+!.envrc.example
+!.envrc.sample
+!.envrc.template
+
+# Local tools and operating system files
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.DS_Store
