@@ -4,9 +4,10 @@ from operator import add
 import json
 import sys
 
-from stridequay import (assign, broadcast, concatenate, describe, diagonal, gather, linear,
-                        map_binary, materialize, overlap, pad, permute, reshape, scatter_add,
-                        select, slabs, softmax, sum_axis, tensor, windows)
+from stridequay import (assign, broadcast, concatenate, describe, diagonal, gather, height_mse,
+                        height_training, linear, map_binary, materialize, overlap, pad, permute,
+                        reconstruct_heights, reshape, scatter_add, select, slabs, softmax,
+                        sum_axis, tensor, windows)
 
 
 def slice_view():
@@ -112,8 +113,36 @@ def diagonal_write():
     return matrix.values()
 
 
+def tiled_heights():
+    rows, columns = 3, 4
+    truth = {(r, c): 2 * r + c for r in range(rows) for c in range(columns)}
+    left, right = [], []
+    for r in range(rows):
+        for c in range(columns):
+            for tail, head in (((r, c), (r, c + 1)), ((r, c), (r + 1, c))):
+                if head[0] >= rows or head[1] >= columns:
+                    continue
+                edge = (tail, head, float(truth[head] - truth[tail]))
+                (left if c < 2 else right).append(edge)
+    annotations = {pixel: float(truth[pixel]) for pixel in truth}
+    ordered = [annotations[pixel] for pixel in truth]
+    references = [((0, 0), 0.0)]
+    local = [height_training((rows, columns), [left, right], references, list(annotations.items()))]
+    central = height_training((rows, columns), left + right, references, annotations)
+    assert local[0]['loss'] == central['loss']
+    assert local[0]['heights'].values() == central['heights'].values()
+    assert height_mse(central['heights'], ordered) == central['loss']
+    heights = reconstruct_heights((rows, columns), [left, right], references)
+    assert all(isclose(actual, float(truth[pixel]), abs_tol=1e-9)
+               for actual, pixel in zip(heights.values(), truth))
+    return {'loss': central['loss'],
+            'seam_gradient': sum(local[0]['gradients'][1]) / len(local[0]['gradients'][1]),
+            'tiles': [len(left), len(right)]}
+
+
 WORKFLOWS = {work.__name__: work for work in (slice_view, opposing_write, broadcast_output,
-    transposed_reshape, sliding, indexed_accumulation, reduction, batched_linear, pad_join, diagonal_write)}
+    transposed_reshape, sliding, indexed_accumulation, reduction, batched_linear, pad_join,
+    diagonal_write, tiled_heights)}
 
 if __name__ == '__main__':
     selection = sys.argv[1:]

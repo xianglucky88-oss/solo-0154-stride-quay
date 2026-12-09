@@ -9,6 +9,7 @@ from .diagnostics import describe
 from .diagonal import diagonal
 from .elementwise import map_binary
 from .gather import gather
+from .heights import height_mse, height_training, reconstruct_heights
 from .layout import Layout
 from .linear import linear
 from .materialize import materialize

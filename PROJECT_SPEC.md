@@ -6,7 +6,7 @@
 
 使用 Python 浮点数与进程内储存。布局诊断支持共享区间分析。易混淆的重叠目标会被拒绝，不能直接调用 BLAS 或设备内核。
 
-公开入口为 `overlap`、`assign`、`slabs`、`broadcast`、`concatenate`、`tensor`、`describe`、`diagonal`、`map_binary`、`gather`、`Layout`、`linear`、`materialize`、`matmul`、`softmax`、`pad`、`permute`、`sum_axis`、`reshape`、`scatter_add`、`select`、`Storage`、`Tensor`、`windows`。
+公开入口为 `overlap`、`assign`、`slabs`、`broadcast`、`concatenate`、`tensor`、`describe`、`diagonal`、`map_binary`、`gather`、`height_mse`、`height_training`、`reconstruct_heights`、`Layout`、`linear`、`materialize`、`matmul`、`softmax`、`pad`、`permute`、`sum_axis`、`reshape`、`scatter_add`、`select`、`Storage`、`Tensor`、`windows`。
 
 ## 生产工作流
 
@@ -60,6 +60,12 @@
 可通过 `python3 -B example.py diagonal_write` 执行。写入对角线更新对应母张量元素。
 边界与不变量。超出矩形的对角偏移返回空视图。跨度交集不保证物理地址交集。
 
+### 分块高度重建与梯度
+
+可通过 `python3 -B example.py tiled_heights` 执行。有向邻边高差与参考像素联合重建整图高度，损失为全批均方误差。
+边界与不变量。每个连通区域至少需要一个参考高度。接缝处邻边与块内邻边同权参与残差平方和。
+张力。原始高差与标注留在各端，梯度按边归属回填；分块方式与边输入顺序不得改变损失和梯度。
+
 ## 源码职责
 
 - `stridequay/__init__.py`。公开 API 导出。
@@ -75,6 +81,7 @@
 - `stridequay/diagonal.py`。实现 diagonal。
 - `stridequay/elementwise.py`。实现 map_binary。
 - `stridequay/gather.py`。实现 gather。
+- `stridequay/heights.py`。实现 height_mse、height_training、reconstruct_heights。
 - `stridequay/injectivity.py`。实现 distinct_addresses。
 - `stridequay/layout.py`。实现 Layout。
 - `stridequay/linear.py`。实现 linear。

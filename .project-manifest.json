@@ -94,6 +94,13 @@
       ]
     },
     {
+      "id": "heights",
+      "responsibility": "实现 height_mse、height_training、reconstruct_heights",
+      "paths": [
+        "stridequay/heights.py"
+      ]
+    },
+    {
       "id": "injectivity",
       "responsibility": "实现 distinct_addresses",
       "paths": [
@@ -424,6 +431,25 @@
       "failure": "超出矩形的对角偏移返回空视图",
       "tension": "跨度交集不保证物理地址交集",
       "verification": "python3 -B example.py diagonal_write"
+    },
+    {
+      "id": "tiled_heights",
+      "name": "分块高度重建与梯度",
+      "entry": "height_training, reconstruct_heights, height_mse",
+      "module_ids": [
+        "heights",
+        "creation",
+        "coordinates",
+        "strides"
+      ],
+      "steps": [
+        "验证并绑定工作流输入与配置",
+        "原始高差与标注留在各端，梯度按边归属回填"
+      ],
+      "success": "原始高差与标注留在各端，梯度按边归属回填",
+      "failure": "每个连通区域至少需要一个参考高度",
+      "tension": "分块方式与边输入顺序不得改变损失和梯度",
+      "verification": "python3 -B example.py tiled_heights"
     }
   ],
   "complexity": {
@@ -437,7 +463,8 @@
       "物理邻接方向可能与归约轴不同",
       "逻辑批维与矩阵求和维需要独立解析",
       "空分块也占一个输入段位置",
-      "跨度交集不保证物理地址交集"
+      "跨度交集不保证物理地址交集",
+      "分块方式与边输入顺序不得改变损失和梯度"
     ]
   }
 }
