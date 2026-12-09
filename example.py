@@ -4,9 +4,11 @@ from operator import add
 import json
 import sys
 
-from stridequay import (assign, broadcast, concatenate, describe, diagonal, gather, linear,
-                        map_binary, materialize, overlap, pad, permute, reshape, scatter_add,
-                        select, slabs, softmax, sum_axis, tensor, windows)
+from stridequay import (assign, broadcast, build_feature_ends, concatenate, describe,
+                        diagonal, distributed_sparse, gather, linear, map_binary,
+                        materialize, overlap, pad, permute, reshape, scatter_add, select,
+                        slabs, softmax, sparse_dictionary, sum_axis, tensor,
+                        train_sparse_dictionary, windows)
 
 
 def slice_view():
@@ -112,10 +114,107 @@ def diagonal_write():
     return matrix.values()
 
 
+def sparse_dictionary_workflow():
+    # Planted problem: N=6 samples, F=6 features, K=2 atoms.  Rows 0..2 are
+    # encoding features (they determine the shared codes); rows 3..5 are held
+    # out and only used by the reconstruction loss and dictionary gradient.
+    samples, features, atoms = 6, 6, 2
+    dictionary = tensor((features, atoms), [
+        1.0, 0.0,   # f0 encoding: atom 0
+        0.0, 1.0,   # f1 encoding: atom 1
+        1.0, 1.0,   # f2 encoding: both atoms
+        1.0, -1.0,  # f3 held out
+        2.0, 1.0,   # f4 held out
+        -1.0, 2.0,  # f5 held out
+    ])
+    true_codes = [(1.0, 0.0), (0.0, 1.0), (1.0, 1.0),
+                  (0.0, -1.0), (2.0, 0.0), (-1.0, 1.0)]
+    data_values = []
+    for n, (c0, c1) in enumerate(true_codes):
+        for f in range(features):
+            data_values.append(dictionary.at(f, 0) * c0 + dictionary.at(f, 1) * c1)
+    data = tensor((samples, features), data_values)
+    encoding = (0, 1, 2)
+    heldout = (3, 4, 5)
+    l1, l2 = 0.02, 0.01
+
+    central = sparse_dictionary(data, dictionary, encoding, heldout, l1, l2,
+                                tolerance=1e-12)
+    codes = central.codes.values()
+    exact_zeros = sum(1 for value in codes if abs(value) < 1e-10)
+    assert central.codes.shape == (samples, atoms)
+    assert exact_zeros >= 1, 'L1 penalty should keep at least one code coordinate exactly zero'
+    assert central.loss >= 0.0 and central.loss < 1e-3, central.loss
+
+    # Three ends partition the features; every end independently permutes its
+    # sample rows and its local feature order.  The end tensors are built from
+    # the same canonical arrays through those permutation maps.
+    blocks = ((0, 1), (2, 3), (4, 5))
+    sample_permutations = ((5, 4, 3, 2, 1, 0),
+                           (2, 0, 5, 1, 4, 3),
+                           (1, 3, 5, 0, 2, 4))
+    feature_permutations = ((1, 0), (1, 0), (1, 0))
+    ends = build_feature_ends(data, dictionary, blocks,
+                              sample_permutations=sample_permutations,
+                              feature_permutations=feature_permutations,
+                              names=('encoding-end', 'mixed-end', 'heldout-end'))
+    distributed = distributed_sparse(ends, encoding_features=encoding,
+                                      heldout_features=heldout, l1_strength=l1,
+                                      l2_strength=l2, tolerance=1e-12)
+    assert isclose(distributed.loss, central.loss, rel_tol=1e-9, abs_tol=1e-12), (
+        distributed.loss, central.loss)
+    alignment_error = 0.0
+    for end, routed in zip(ends, distributed.gradients):
+        assert routed.shape == end.dictionary.shape
+        for local_row, global_feature in enumerate(end.feature_ids):
+            for k in range(atoms):
+                alignment_error = max(
+                    alignment_error,
+                    abs(routed.at(local_row, k) - central.gradient.at(global_feature, k)))
+    assert alignment_error < 1e-9, alignment_error
+    assert isclose(sum(distributed.end_losses), distributed.loss, rel_tol=1e-12)
+
+    # Gradient descent on the held-out dictionary rows trains against the
+    # held-out reconstruction error while the encoding rows stay fixed.
+    trained = train_sparse_dictionary(data, dictionary, encoding, heldout, l1, l2,
+                                      learning_rate=0.05, steps=80, tolerance=1e-12)
+    assert trained.losses[-1] < trained.losses[0] * 0.5, (
+        trained.losses[0], trained.losses[-1])
+    for f in encoding:
+        for k in range(atoms):
+            assert isclose(trained.dictionary.at(f, k), dictionary.at(f, k),
+                           rel_tol=0.0, abs_tol=1e-12)
+
+    return {
+        'central_loss': central.loss,
+        'code_values': [round(value, 6) for value in codes],
+        'exact_zero_codes': exact_zeros,
+        'distributed_loss': distributed.loss,
+        'loss_matches_central': isclose(distributed.loss, central.loss,
+                                        rel_tol=1e-12, abs_tol=1e-12),
+        'routed_gradient_alignment_error': alignment_error,
+        'end_losses': [value for value in distributed.end_losses],
+        'training_initial_loss': trained.losses[0],
+        'training_final_loss': trained.losses[-1],
+        'training_steps': len(trained.losses),
+    }
+
+
 WORKFLOWS = {work.__name__: work for work in (slice_view, opposing_write, broadcast_output,
-    transposed_reshape, sliding, indexed_accumulation, reduction, batched_linear, pad_join, diagonal_write)}
+    transposed_reshape, sliding, indexed_accumulation, reduction, batched_linear, pad_join, diagonal_write,
+    sparse_dictionary_workflow)}
+
+WORKFLOW_ALIASES = {
+    'sparse_dictionary': 'sparse_dictionary_workflow',
+    'sparse_coding': 'sparse_dictionary_workflow',
+    'heldout_sparse_dictionary': 'sparse_dictionary_workflow',
+    'distributed_sparse': 'sparse_dictionary_workflow',
+}
 
 if __name__ == '__main__':
     selection = sys.argv[1:]
-    selected = WORKFLOWS if not selection else {name: WORKFLOWS[name] for name in selection}
+    if selection:
+        selected = {name: WORKFLOWS[WORKFLOW_ALIASES.get(name, name)] for name in selection}
+    else:
+        selected = WORKFLOWS
     print(json.dumps({name: run() for name, run in selected.items()}, allow_nan=False))

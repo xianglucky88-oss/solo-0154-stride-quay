@@ -20,6 +20,19 @@ from .reduction import sum_axis
 from .reshape import reshape
 from .scatter import scatter_add
 from .slicing import select
+from .sparse import (Client, Device, DistributedSparseResult, End, Endpoint, FeatureEnd,
+                     Node, Party, Shard, SparseDictionary, SparseDictionaryModel,
+                     SparseDictionaryResult, SparseEnd, TrainingResult, Worker,
+                     as_matrix, build_feature_ends, compute_sparse_codes, dict_gradient,
+                     dictionary_gradient, dictionary_gradient_step, dictionary_gradients,
+                     distributed_evaluation, distributed_sparse,
+                     distributed_sparse_dictionary, elastic_net, elastic_net_codes,
+                     elastic_net_coefficients, encode_samples, evaluate_ends,
+                     evaluate_sparse_dictionary, fit_sparse_dictionary, heldout_loss,
+                     heldout_residuals, held_out_loss, held_out_mse, holdout_loss,
+                     mean_squared_reconstruction_error, reconstruction_mse, solve_elastic_net,
+                     solve_sparse_codes, sparse_codes, sparse_dictionary,
+                     sparse_dictionary_ends, sparse_encode, train_sparse_dictionary)
 from .storage import Storage
 from .view import Tensor
 from .windows import windows

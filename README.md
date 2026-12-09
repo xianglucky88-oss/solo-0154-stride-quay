@@ -29,7 +29,15 @@ python3 -B example.py slice_view
 | `batched_linear` | 批量线性变换 | 接受非连续输入并保持预期输出顺序 |
 | `pad_join` | 填充与拼接 | 拼接遵循轴序且边界填充值可观察 |
 | `diagonal_write` | 对角线和布局诊断 | 写入对角线更新对应母张量元素 |
+| `sparse_dictionary` | 稀疏字典留出特征训练 | 弹性网共用系数、留出特征 MSE 与字典梯度；多端独立重排后损失与梯度仍与集中训练一致 |
 
 使用 Python 浮点数与进程内储存。布局诊断支持共享区间分析。易混淆的重叠目标会被拒绝，不能直接调用 BLAS 或设备内核。
+
+稀疏字典工作流只用标准库实现：`stridequay/sparse.py` 提供弹性网坐标下降编码（`sparse_codes`）、留出特征平均平方误差（`heldout_loss`）、精确字典梯度（`dictionary_gradient`）、带回溯线搜索的训练循环（`train_sparse_dictionary`），以及 `SparseEnd`/`distributed_sparse` 的分端置换对齐。独立校验：
+
+```sh
+python3 -B verify_sparse.py
+python3 -B -m unittest discover -s tests
+```
 
 模块职责与接口见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。

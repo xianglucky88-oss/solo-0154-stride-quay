@@ -232,6 +232,20 @@
       "paths": [
         "stridequay/writes.py"
       ]
+    },
+    {
+      "id": "sparse",
+      "responsibility": "弹性网稀疏编码、留出特征平均重建误差、字典梯度、训练循环与分端置换对齐",
+      "paths": [
+        "stridequay/sparse.py",
+        "stridequay/sparse_dictionary.py",
+        "stridequay/dictionary.py",
+        "stridequay/dictionary_learning.py",
+        "stridequay/sparse_coding.py",
+        "stridequay/heldout.py",
+        "stridequay/ends.py",
+        "stridequay/distributed.py"
+      ]
     }
   ],
   "workflows": [
@@ -424,6 +438,24 @@
       "failure": "超出矩形的对角偏移返回空视图",
       "tension": "跨度交集不保证物理地址交集",
       "verification": "python3 -B example.py diagonal_write"
+    },
+    {
+      "id": "sparse_dictionary",
+      "name": "稀疏字典留出特征训练",
+      "entry": "sparse_dictionary, sparse_codes, heldout_loss, dictionary_gradient, SparseEnd, distributed_sparse",
+      "module_ids": [
+        "sparse"
+      ],
+      "steps": [
+        "验证并绑定工作流输入与配置",
+        "仅用编码特征求解弹性网共用稀疏系数",
+        "计算全批留出特征平均平方重建误差与字典梯度",
+        "多端独立重排样本和特征后核对损失与回传梯度"
+      ],
+      "success": "多端置换后的损失与逐行对齐的字典梯度和集中训练一致，训练降低留出损失",
+      "failure": "编码特征参与留出损失或端分片错位导致梯度与集中结果不一致",
+      "tension": "各端独立重排样本和特征时，特征列与字典行的配对及梯度回传顺序必须保持",
+      "verification": "python3 -B example.py sparse_dictionary"
     }
   ],
   "complexity": {
@@ -437,7 +469,8 @@
       "物理邻接方向可能与归约轴不同",
       "逻辑批维与矩阵求和维需要独立解析",
       "空分块也占一个输入段位置",
-      "跨度交集不保证物理地址交集"
+      "跨度交集不保证物理地址交集",
+      "各端独立重排样本和特征时损失与字典梯度的置换不变性"
     ]
   }
 }
