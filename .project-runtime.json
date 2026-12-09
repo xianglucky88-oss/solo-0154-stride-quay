@@ -47,6 +47,10 @@
     {
       "workflow_id": "diagonal_write",
       "command": "python3 -B example.py diagonal_write"
+    },
+    {
+      "workflow_id": "round_trip_tiles",
+      "command": "python3 -B example.py round_trip_tiles"
     }
   ]
 }

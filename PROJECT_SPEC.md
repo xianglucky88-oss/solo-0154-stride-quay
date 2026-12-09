@@ -6,7 +6,7 @@
 
 使用 Python 浮点数与进程内储存。布局诊断支持共享区间分析。易混淆的重叠目标会被拒绝，不能直接调用 BLAS 或设备内核。
 
-公开入口为 `overlap`、`assign`、`slabs`、`broadcast`、`concatenate`、`tensor`、`describe`、`diagonal`、`map_binary`、`gather`、`Layout`、`linear`、`materialize`、`matmul`、`softmax`、`pad`、`permute`、`sum_axis`、`reshape`、`scatter_add`、`select`、`Storage`、`Tensor`、`windows`。
+公开入口为 `overlap`、`assign`、`slabs`、`broadcast`、`concatenate`、`tensor`、`describe`、`diagonal`、`map_binary`、`gather`、`Layout`、`linear`、`materialize`、`matmul`、`softmax`、`pad`、`permute`、`sum_axis`、`reshape`、`scatter_add`、`select`、`Storage`、`Tensor`、`windows`、`bilinear_sample`、`Tile`、`assemble_tiles`、`scatter_gradient`、`cycle_loss`。
 
 ## 生产工作流
 
@@ -60,6 +60,11 @@
 可通过 `python3 -B example.py diagonal_write` 执行。写入对角线更新对应母张量元素。
 边界与不变量。超出矩形的对角偏移返回空视图。跨度交集不保证物理地址交集。
 
+### 切块位移场往返一致性
+
+可通过 `python3 -B example.py round_trip_tiles` 执行。前向与反向位移场切块后先拼回整图，再在连续位置按整图双线性取值；越界角点只在整图边界零填充。损失为往返前后位置的平方距离，两个方向的全部起点等权平均。
+边界与不变量。切块必须覆盖整图且重叠单元取值一致，否则拒绝。梯度沿切块来源地址散回原位置，改换切块方式（含重叠滑窗与非连续视图）不改变损失与各原位置梯度。
+
 ## 源码职责
 
 - `stridequay/__init__.py`。公开 API 导出。
@@ -71,11 +76,13 @@
 - `stridequay/concatenate.py`。实现 concatenate。
 - `stridequay/coordinates.py`。实现 coordinates、checked_coordinate。
 - `stridequay/creation.py`。实现 tensor。
+- `stridequay/cycle.py`。实现 cycle_loss（往返一致性损失与解析反向）。
 - `stridequay/diagnostics.py`。实现 describe。
 - `stridequay/diagonal.py`。实现 diagonal。
 - `stridequay/elementwise.py`。实现 map_binary。
 - `stridequay/gather.py`。实现 gather。
 - `stridequay/injectivity.py`。实现 distinct_addresses。
+- `stridequay/interpolation.py`。实现 bilinear_sample、BilinearEngine（整图双线性与边界零填充）。
 - `stridequay/layout.py`。实现 Layout。
 - `stridequay/linear.py`。实现 linear。
 - `stridequay/materialize.py`。实现 materialize。
@@ -92,6 +99,7 @@
 - `stridequay/span.py`。实现 occupied_span。
 - `stridequay/storage.py`。实现 Storage。
 - `stridequay/strides.py`。实现 row_major、is_contiguous。
+- `stridequay/tiling.py`。实现 Tile、assemble_tiles、scatter_gradient。
 - `stridequay/view.py`。实现 Tensor。
 - `stridequay/windows.py`。实现 windows。
 - `stridequay/writes.py`。实现 write_values。

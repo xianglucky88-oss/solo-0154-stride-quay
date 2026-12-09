@@ -4,9 +4,11 @@ from operator import add
 import json
 import sys
 
-from stridequay import (assign, broadcast, concatenate, describe, diagonal, gather, linear,
-                        map_binary, materialize, overlap, pad, permute, reshape, scatter_add,
-                        select, slabs, softmax, sum_axis, tensor, windows)
+from stridequay import (Tile, assign, broadcast, concatenate, cycle_loss,
+                        describe, diagonal, gather, linear, map_binary,
+                        materialize, overlap, pad, permute, reshape,
+                        scatter_add, select, slabs, softmax, sum_axis, tensor,
+                        windows)
 
 
 def slice_view():
@@ -112,8 +114,60 @@ def diagonal_write():
     return matrix.values()
 
 
+def round_trip_tiles():
+    # Forward and backward displacement fields over a 4x4 image, each presented
+    # as four independent 2x2 tiles. Reassembling before sampling makes the
+    # partition invisible: a single-tile run on the same values gives the same
+    # loss and the same gradient at every original field position.
+    height = width = 4
+    forward_values = []
+    backward_values = []
+    for index in range(height * width):
+        forward_values.extend((0.1 * (index % 3), -0.05 * (index % 2)))
+        backward_values.extend((-0.1 * (index % 3), 0.05 * (index % 2)))
+    forward = tensor((height, width, 2), forward_values)
+    backward = tensor((height, width, 2), backward_values)
+
+    def tiles_of(field):
+        tiles = []
+        for row in (0, 2):
+            for column in (0, 2):
+                values = []
+                for y in range(row, row + 2):
+                    for x in range(column, column + 2):
+                        values.extend((field.at(y, x, 0), field.at(y, x, 1)))
+                view = tensor((2, 2, 2), values)
+                tiles.append(Tile(view, row, column))
+        return tiles
+
+    forward_tiles = tiles_of(forward)
+    backward_tiles = tiles_of(backward)
+    tiled = cycle_loss(forward_tiles, backward_tiles, (height, width))
+    whole = cycle_loss([Tile(forward, 0, 0)], [Tile(backward, 0, 0)],
+                       (height, width))
+    assert isclose(tiled['loss'], whole['loss'], rel_tol=1e-12, abs_tol=1e-12)
+
+    # Stitch tiled gradients back into whole-image order and compare elementwise.
+    partitions = (('forward', forward_tiles, whole['forward']),
+                  ('backward', backward_tiles, whole['backward']))
+    for direction, tiles, reference in partitions:
+        expected = next(iter(reference.values())).values()
+        stitched = [0.0] * (height * width * 2)
+        for tile in tiles:
+            gradient = tiled[direction][tile.view]
+            for ty in range(2):
+                for tx in range(2):
+                    for channel in range(2):
+                        gy, gx = tile.row + ty, tile.column + tx
+                        stitched[(gy * width + gx) * 2 + channel] = gradient.at(
+                            ty, tx, channel)
+        assert tuple(stitched) == expected
+    return {'loss': tiled['loss'], 'tile_count': len(tiled['forward'])}
+
+
 WORKFLOWS = {work.__name__: work for work in (slice_view, opposing_write, broadcast_output,
-    transposed_reshape, sliding, indexed_accumulation, reduction, batched_linear, pad_join, diagonal_write)}
+    transposed_reshape, sliding, indexed_accumulation, reduction, batched_linear, pad_join,
+    diagonal_write, round_trip_tiles)}
 
 if __name__ == '__main__':
     selection = sys.argv[1:]

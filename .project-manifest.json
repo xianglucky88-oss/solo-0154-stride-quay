@@ -66,6 +66,13 @@
       ]
     },
     {
+      "id": "cycle",
+      "responsibility": "实现 cycle_loss（往返一致性损失与解析反向）",
+      "paths": [
+        "stridequay/cycle.py"
+      ]
+    },
+    {
       "id": "diagnostics",
       "responsibility": "实现 describe",
       "paths": [
@@ -98,6 +105,13 @@
       "responsibility": "实现 distinct_addresses",
       "paths": [
         "stridequay/injectivity.py"
+      ]
+    },
+    {
+      "id": "interpolation",
+      "responsibility": "实现 bilinear_sample、BilinearEngine（整图双线性与边界零填充）",
+      "paths": [
+        "stridequay/interpolation.py"
       ]
     },
     {
@@ -210,6 +224,13 @@
       "responsibility": "实现 row_major、is_contiguous",
       "paths": [
         "stridequay/strides.py"
+      ]
+    },
+    {
+      "id": "tiling",
+      "responsibility": "实现 Tile、assemble_tiles、scatter_gradient",
+      "paths": [
+        "stridequay/tiling.py"
       ]
     },
     {
@@ -424,6 +445,27 @@
       "failure": "超出矩形的对角偏移返回空视图",
       "tension": "跨度交集不保证物理地址交集",
       "verification": "python3 -B example.py diagonal_write"
+    },
+    {
+      "id": "round_trip_tiles",
+      "name": "切块位移场往返一致性",
+      "entry": "tensor, Tile, assemble_tiles, bilinear_sample, cycle_loss, scatter_gradient",
+      "module_ids": [
+        "cycle",
+        "interpolation",
+        "tiling",
+        "coordinates",
+        "creation",
+        "view"
+      ],
+      "steps": [
+        "验证并绑定工作流输入与配置",
+        "切块拼回整图后按整图双线性计算往返位置"
+      ],
+      "success": "改换切块方式不改变损失与各原位置梯度，零填充只在整图边界",
+      "failure": "切块未覆盖整图或重叠单元取值不一致",
+      "tension": "连续位置的整图双线性引用与切块来源地址的梯度回传需要分别处理",
+      "verification": "python3 -B example.py round_trip_tiles"
     }
   ],
   "complexity": {
@@ -437,7 +479,8 @@
       "物理邻接方向可能与归约轴不同",
       "逻辑批维与矩阵求和维需要独立解析",
       "空分块也占一个输入段位置",
-      "跨度交集不保证物理地址交集"
+      "跨度交集不保证物理地址交集",
+      "连续位置的整图双线性引用与切块来源地址的梯度回传需要分别处理"
     ]
   }
 }
