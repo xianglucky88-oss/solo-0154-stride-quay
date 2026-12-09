@@ -47,6 +47,10 @@
     {
       "workflow_id": "diagonal_write",
       "command": "python3 -B example.py diagonal_write"
+    },
+    {
+      "workflow_id": "sliced_coherence",
+      "command": "python3 -B example.py sliced_coherence"
     }
   ]
 }

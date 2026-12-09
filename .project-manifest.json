@@ -45,6 +45,13 @@
       ]
     },
     {
+      "id": "coherence",
+      "responsibility": "实现 coherence_loss、CoherenceLoss",
+      "paths": [
+        "stridequay/coherence.py"
+      ]
+    },
+    {
       "id": "concatenate",
       "responsibility": "实现 concatenate",
       "paths": [
@@ -182,6 +189,13 @@
       "responsibility": "实现 checked_shape、size",
       "paths": [
         "stridequay/shape.py"
+      ]
+    },
+    {
+      "id": "shards",
+      "responsibility": "实现 Shard、as_shards",
+      "paths": [
+        "stridequay/shards.py"
       ]
     },
     {
@@ -424,6 +438,25 @@
       "failure": "超出矩形的对角偏移返回空视图",
       "tension": "跨度交集不保证物理地址交集",
       "verification": "python3 -B example.py diagonal_write"
+    },
+    {
+      "id": "sliced_coherence",
+      "name": "切片相干度损失",
+      "entry": "tensor, select, coherence_loss",
+      "module_ids": [
+        "coherence",
+        "shards",
+        "windows",
+        "view"
+      ],
+      "steps": [
+        "验证并绑定工作流输入与配置",
+        "跨片窗口按原采样位置计入并可对切片求梯度"
+      ],
+      "success": "跨片窗口按原采样位置计入并可对切片求梯度",
+      "failure": "未完整覆盖的窗口不参与计算",
+      "tension": "各切片存储互不相通且窗口需要跨片读取",
+      "verification": "python3 -B example.py sliced_coherence"
     }
   ],
   "complexity": {
@@ -437,7 +470,8 @@
       "物理邻接方向可能与归约轴不同",
       "逻辑批维与矩阵求和维需要独立解析",
       "空分块也占一个输入段位置",
-      "跨度交集不保证物理地址交集"
+      "跨度交集不保证物理地址交集",
+      "各切片存储互不相通且窗口需要跨片读取"
     ]
   }
 }

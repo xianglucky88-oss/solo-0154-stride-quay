@@ -29,6 +29,7 @@ python3 -B example.py slice_view
 | `batched_linear` | 批量线性变换 | 接受非连续输入并保持预期输出顺序 |
 | `pad_join` | 填充与拼接 | 拼接遵循轴序且边界填充值可观察 |
 | `diagonal_write` | 对角线和布局诊断 | 写入对角线更新对应母张量元素 |
+| `sliced_coherence` | 切片相干度损失 | 跨片窗口按原采样位置计入并可对切片求梯度 |
 
 使用 Python 浮点数与进程内储存。布局诊断支持共享区间分析。易混淆的重叠目标会被拒绝，不能直接调用 BLAS 或设备内核。
 

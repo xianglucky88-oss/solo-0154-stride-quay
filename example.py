@@ -4,9 +4,9 @@ from operator import add
 import json
 import sys
 
-from stridequay import (assign, broadcast, concatenate, describe, diagonal, gather, linear,
-                        map_binary, materialize, overlap, pad, permute, reshape, scatter_add,
-                        select, slabs, softmax, sum_axis, tensor, windows)
+from stridequay import (assign, broadcast, coherence_loss, concatenate, describe, diagonal,
+                        gather, linear, map_binary, materialize, overlap, pad, permute,
+                        reshape, scatter_add, select, slabs, softmax, sum_axis, tensor, windows)
 
 
 def slice_view():
@@ -112,8 +112,48 @@ def diagonal_write():
     return matrix.values()
 
 
+def sliced_coherence():
+    x_full = tensor((8,), [1, 2, 3, 4, 5, 6, 7, 8])
+    y_full = tensor((8,), [1, 3, 2, 5, 4, 7, 6, 9])
+    targets = {1: 0.5, 2: 0.9}
+    whole = coherence_loss(x_full, y_full, 4, targets)
+    x_pieces = [(0, select(x_full, slice(0, 3))), (3, select(x_full, slice(3, 8)))]
+    y_pieces = [(0, select(y_full, slice(0, 5))), (5, select(y_full, slice(5, 8)))]
+    split = coherence_loss(x_pieces, y_pieces, 4, targets)
+    assert whole.windows == (0, 1, 2, 3, 4) == split.windows
+    assert isclose(whole.loss, split.loss) and isclose(
+        split.loss, _reference(x_full.values(), y_full.values(), 4, targets, split.windows))
+    x_join = tuple(value for grad in split.x_gradient for value in grad.values())
+    y_join = tuple(value for grad in split.y_gradient for value in grad.values())
+    assert all(isclose(a, b) for a, b in zip(x_join, whole.x_gradient[0].values()))
+    assert all(isclose(a, b) for a, b in zip(y_join, whole.y_gradient[0].values()))
+    assert split.x_starts == (0, 3) and split.y_starts == (0, 5)
+    return {'loss': split.loss, 'windows': split.windows,
+            'frequency_points': split.frequency_points,
+            'x_starts': split.x_starts, 'y_starts': split.y_starts,
+            'x_gradient': [grad.values() for grad in split.x_gradient]}
+
+
+def _reference(x_values, y_values, width, targets, starts):
+    from cmath import exp, pi
+    counted = []
+    for point, value in targets.items():
+        cross = sum(sum(x_values[start + n] * exp(-2j * pi * point * n / width)
+                        for n in range(width))
+                    * sum(y_values[start + n] * exp(2j * pi * point * n / width)
+                          for n in range(width)) for start in starts)
+        energy_x = sum(abs(sum(x_values[start + n] * exp(-2j * pi * point * n / width)
+                              for n in range(width))) ** 2 for start in starts)
+        energy_y = sum(abs(sum(y_values[start + n] * exp(-2j * pi * point * n / width)
+                              for n in range(width))) ** 2 for start in starts)
+        if energy_x and energy_y:
+            counted.append((abs(cross) / (energy_x * energy_y) * abs(cross), value))
+    return sum((coherence - value) ** 2 for coherence, value in counted) / len(counted)
+
+
 WORKFLOWS = {work.__name__: work for work in (slice_view, opposing_write, broadcast_output,
-    transposed_reshape, sliding, indexed_accumulation, reduction, batched_linear, pad_join, diagonal_write)}
+    transposed_reshape, sliding, indexed_accumulation, reduction, batched_linear, pad_join,
+    diagonal_write, sliced_coherence)}
 
 if __name__ == '__main__':
     selection = sys.argv[1:]

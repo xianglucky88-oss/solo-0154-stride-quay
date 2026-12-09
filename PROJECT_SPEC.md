@@ -6,7 +6,7 @@
 
 使用 Python 浮点数与进程内储存。布局诊断支持共享区间分析。易混淆的重叠目标会被拒绝，不能直接调用 BLAS 或设备内核。
 
-公开入口为 `overlap`、`assign`、`slabs`、`broadcast`、`concatenate`、`tensor`、`describe`、`diagonal`、`map_binary`、`gather`、`Layout`、`linear`、`materialize`、`matmul`、`softmax`、`pad`、`permute`、`sum_axis`、`reshape`、`scatter_add`、`select`、`Storage`、`Tensor`、`windows`。
+公开入口为 `overlap`、`assign`、`slabs`、`broadcast`、`coherence_loss`、`concatenate`、`tensor`、`describe`、`diagonal`、`map_binary`、`gather`、`Layout`、`linear`、`materialize`、`matmul`、`softmax`、`pad`、`permute`、`sum_axis`、`reshape`、`scatter_add`、`select`、`Storage`、`Tensor`、`windows`、`Shard`、`CoherenceLoss`。
 
 ## 生产工作流
 
@@ -60,6 +60,11 @@
 可通过 `python3 -B example.py diagonal_write` 执行。写入对角线更新对应母张量元素。
 边界与不变量。超出矩形的对角偏移返回空视图。跨度交集不保证物理地址交集。
 
+### 切片相干度损失
+
+可通过 `python3 -B example.py sliced_coherence` 执行。分析窗以原采样位置为准，跨片窗口正常计入。
+边界与不变量。只有两端都完整覆盖的窗口参与计算；任一路无能量的频点被剔除。各端保留本端采样，梯度按切片返回。
+
 ## 源码职责
 
 - `stridequay/__init__.py`。公开 API 导出。
@@ -68,6 +73,7 @@
 - `stridequay/axis.py`。实现 axis_number。
 - `stridequay/axis_views.py`。实现 slabs。
 - `stridequay/broadcast.py`。实现 common_shape、broadcast。
+- `stridequay/coherence.py`。实现 coherence_loss、CoherenceLoss。
 - `stridequay/concatenate.py`。实现 concatenate。
 - `stridequay/coordinates.py`。实现 coordinates、checked_coordinate。
 - `stridequay/creation.py`。实现 tensor。
@@ -88,6 +94,7 @@
 - `stridequay/scatter.py`。实现 scatter_add。
 - `stridequay/selector.py`。实现 expand_selectors。
 - `stridequay/shape.py`。实现 checked_shape、size。
+- `stridequay/shards.py`。实现 Shard、as_shards。
 - `stridequay/slicing.py`。实现 select。
 - `stridequay/span.py`。实现 occupied_span。
 - `stridequay/storage.py`。实现 Storage。
@@ -98,4 +105,4 @@
 
 ## 验证边界
 
-编译检查和十条生产工作流基于公开 API。工作流内的有限输入和断言用于本地复现。
+编译检查和十一条生产工作流基于公开 API。工作流内的有限输入和断言用于本地复现。
