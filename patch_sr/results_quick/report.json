@@ -1,0 +1,4401 @@
+{
+  "generated_at": "2026-12-10T06:12:32+00:00",
+  "elapsed_s": 0.362,
+  "env": {
+    "python": "3.11.2",
+    "torch": "2.7.1+cpu",
+    "numpy": "2.2.6",
+    "machine": "aarch64",
+    "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.36",
+    "threads": 10
+  },
+  "tolerances": {
+    "atol": 1e-08,
+    "rtol": 1e-06,
+    "rule": "per-element OR"
+  },
+  "n_variants": 10,
+  "n_passed": 10,
+  "n_failed": 0,
+  "overall_pass": true,
+  "cases": [
+    {
+      "case_id": "case1_asym_sr",
+      "title": "非对称 3x5 核 / 步长 2x3 / 填充 1x2，RGB 超分主用例",
+      "n_batch": 2,
+      "c_in": 3,
+      "c_out": 3,
+      "geom": {
+        "kH": 3,
+        "kW": 5,
+        "sh": 2,
+        "sw": 3,
+        "ph": 1,
+        "pw": 2,
+        "dH": 1,
+        "dW": 1,
+        "opH": 0,
+        "opW": 0
+      },
+      "h_in": 7,
+      "w_in": 9,
+      "h_out": 13,
+      "w_out": 25,
+      "ref_count": 1294,
+      "ref_loss": 1.2041235062914566,
+      "seam_cells_ge2": 49,
+      "n_default_input_tiles": 4,
+      "n_default_output_tiles": 6
+    },
+    {
+      "case_id": "case2_heavy_overlap",
+      "title": "高重叠 5x4 核 / 步长 1x2 / 填充 2x1，接缝多片块影响",
+      "n_batch": 2,
+      "c_in": 2,
+      "c_out": 4,
+      "geom": {
+        "kH": 5,
+        "kW": 4,
+        "sh": 1,
+        "sw": 2,
+        "ph": 2,
+        "pw": 1,
+        "dH": 1,
+        "dW": 1,
+        "opH": 0,
+        "opW": 0
+      },
+      "h_in": 5,
+      "w_in": 6,
+      "h_out": 5,
+      "w_out": 12,
+      "ref_count": 374,
+      "ref_loss": 1.8163312455002474,
+      "seam_cells_ge2": 50,
+      "n_default_input_tiles": 4,
+      "n_default_output_tiles": 6
+    },
+    {
+      "case_id": "case3_batch_wider",
+      "title": "批 4 / 通道 4->6，4x2 非对称核 / 步长 2 / 填充 1",
+      "n_batch": 4,
+      "c_in": 4,
+      "c_out": 6,
+      "geom": {
+        "kH": 4,
+        "kW": 2,
+        "sh": 2,
+        "sw": 2,
+        "ph": 1,
+        "pw": 1,
+        "dH": 1,
+        "dW": 1,
+        "opH": 0,
+        "opW": 0
+      },
+      "h_in": 10,
+      "w_in": 12,
+      "h_out": 20,
+      "w_out": 22,
+      "ref_count": 9090,
+      "ref_loss": 1.3545321034274989,
+      "seam_cells_ge2": 88,
+      "n_default_input_tiles": 6,
+      "n_default_output_tiles": 9
+    },
+    {
+      "case_id": "case4_stride_gaps",
+      "title": "步长大于核导致原始散射有空洞：3x2 步长 / 2x3 核 / 填充 1x2",
+      "n_batch": 3,
+      "c_in": 2,
+      "c_out": 3,
+      "geom": {
+        "kH": 2,
+        "kW": 3,
+        "sh": 3,
+        "sw": 2,
+        "ph": 1,
+        "pw": 2,
+        "dH": 1,
+        "dW": 1,
+        "opH": 0,
+        "opW": 0
+      },
+      "h_in": 4,
+      "w_in": 5,
+      "h_out": 9,
+      "w_out": 7,
+      "ref_count": 362,
+      "ref_loss": 1.1816410118975933,
+      "seam_cells_ge2": 8,
+      "n_default_input_tiles": 4,
+      "n_default_output_tiles": 4
+    },
+    {
+      "case_id": "case5_sparse_label_routing",
+      "title": "仅标注一个输出片块：验证跨端梯度路由与接缝多输入端贡献",
+      "n_batch": 2,
+      "c_in": 3,
+      "c_out": 3,
+      "geom": {
+        "kH": 3,
+        "kW": 5,
+        "sh": 2,
+        "sw": 3,
+        "ph": 1,
+        "pw": 2,
+        "dH": 1,
+        "dW": 1,
+        "opH": 0,
+        "opW": 0
+      },
+      "h_in": 7,
+      "w_in": 9,
+      "h_out": 13,
+      "w_out": 25,
+      "ref_count": 468,
+      "ref_loss": 1.5071961907831688,
+      "seam_cells_ge2": 49,
+      "n_default_input_tiles": 4,
+      "n_default_output_tiles": 4
+    }
+  ],
+  "invariance": [
+    {
+      "case_id": "case1_asym_sr",
+      "n_variants": 1,
+      "pred_pairwise_max_abs": 0.0,
+      "gx_pairwise_max_abs": 0.0,
+      "gw_pairwise_max_abs": 0.0
+    },
+    {
+      "case_id": "case2_heavy_overlap",
+      "n_variants": 1,
+      "pred_pairwise_max_abs": 0.0,
+      "gx_pairwise_max_abs": 0.0,
+      "gw_pairwise_max_abs": 0.0
+    },
+    {
+      "case_id": "case3_batch_wider",
+      "n_variants": 1,
+      "pred_pairwise_max_abs": 0.0,
+      "gx_pairwise_max_abs": 0.0,
+      "gw_pairwise_max_abs": 0.0
+    },
+    {
+      "case_id": "case4_stride_gaps",
+      "n_variants": 1,
+      "pred_pairwise_max_abs": 0.0,
+      "gx_pairwise_max_abs": 0.0,
+      "gw_pairwise_max_abs": 0.0
+    },
+    {
+      "case_id": "case5_sparse_label_routing",
+      "n_variants": 1,
+      "pred_pairwise_max_abs": 0.0,
+      "gx_pairwise_max_abs": 0.0,
+      "gw_pairwise_max_abs": 0.0
+    }
+  ],
+  "position_csvs": {
+    "prediction_positions.csv": "/workspace/patch_sr/results_quick/prediction_positions.csv",
+    "input_gradient_positions.csv": "/workspace/patch_sr/results_quick/input_gradient_positions.csv",
+    "kernel_gradient_positions.csv": "/workspace/patch_sr/results_quick/kernel_gradient_positions.csv"
+  },
+  "records": [
+    {
+      "case_id": "case1_asym_sr",
+      "case_title": "非对称 3x5 核 / 步长 2x3 / 填充 1x2，RGB 超分主用例",
+      "variant_id": "single_block",
+      "is_single_baseline": true,
+      "is_headline": false,
+      "config": {
+        "variant_id": "single_block",
+        "part_name": "single",
+        "order_mode": "sorted",
+        "order_seed": 0,
+        "input_layout": "contiguous",
+        "kernel_layout": "kernel_contiguous",
+        "is_single_baseline": true,
+        "is_headline": false
+      },
+      "partitions": {
+        "input": {
+          "grid_h": 7,
+          "grid_w": 9,
+          "row_bounds": [
+            0,
+            7
+          ],
+          "col_bounds": [
+            0,
+            9
+          ],
+          "tiles": [
+            {
+              "tid": 0,
+              "r0": 0,
+              "r1": 7,
+              "c0": 0,
+              "c1": 9
+            }
+          ]
+        },
+        "output": {
+          "grid_h": 13,
+          "grid_w": 25,
+          "row_bounds": [
+            0,
+            13
+          ],
+          "col_bounds": [
+            0,
+            25
+          ],
+          "tiles": [
+            {
+              "tid": 0,
+              "r0": 0,
+              "r1": 13,
+              "c0": 0,
+              "c1": 25
+            }
+          ]
+        }
+      },
+      "n_input_tiles": 1,
+      "n_output_tiles": 1,
+      "n_routes": 1,
+      "seam": {
+        "output_tiles": {
+          "0": {
+            "tile": {
+              "tid": 0,
+              "r0": 0,
+              "r1": 13,
+              "c0": 0,
+              "c1": 25
+            },
+            "pixels_covered_by_ge2_input_patches": 0,
+            "max_route_cover": 1
+          }
+        },
+        "total_output_cells": 325,
+        "seam_cells_ge2": 0,
+        "max_route_cover": 1
+      },
+      "forward_arrival": [
+        [
+          0,
+          0
+        ]
+      ],
+      "backward_arrival": [
+        [
+          0,
+          0
+        ]
+      ],
+      "timing_s": 0.207171,
+      "loss_distributed": 1.2041235062914566,
+      "loss_reference": 1.2041235062914566,
+      "loss_stitched_from_pred": 1.2041235062914566,
+      "labeled_count": 1294,
+      "output_tile_checks": [
+        {
+          "tid": 0,
+          "bounds": {
+            "tid": 0,
+            "r0": 0,
+            "r1": 13,
+            "c0": 0,
+            "c1": 25
+          },
+          "labeled": true,
+          "masked": true,
+          "n_routes_into_tile": 1,
+          "seam_cells_ge2_inputs": 0,
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "n_or_fail": 0,
+          "passed": true
+        }
+      ],
+      "input_tile_checks": [
+        {
+          "tid": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "shape": [
+            2,
+            3,
+            7,
+            9
+          ],
+          "local_grad_norm": 0.08491984257179173,
+          "kernel_grad_part_norm": 0.14217753547700057,
+          "max_abs_err": 1.734723475976807e-18,
+          "max_rel_err": 5.16781521845479e-14,
+          "n_or_fail": 0,
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "prediction_vs_full_reference": {
+          "n_elements": 1950,
+          "max_abs_err": 0.0,
+          "max_rel_err_on_nonzero": 0.0,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worst_rel_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "input_gradient_vs_full_reference": {
+          "n_elements": 378,
+          "max_abs_err": 1.734723475976807e-18,
+          "max_rel_err_on_nonzero": 5.16781521845479e-14,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            1,
+            1,
+            6
+          ],
+          "worst_rel_index": [
+            1,
+            1,
+            2,
+            1
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "kernel_gradient_vs_full_reference": {
+          "n_elements": 135,
+          "max_abs_err": 3.469446951953614e-18,
+          "max_rel_err_on_nonzero": 7.541947256908951e-15,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "worst_rel_index": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_vs_full_reference": {
+          "distributed": 1.2041235062914566,
+          "reference": 1.2041235062914566,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_tile_agg_vs_stitched": {
+          "distributed": 1.2041235062914566,
+          "reference": 1.2041235062914566,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_stitched_vs_reference": {
+          "distributed": 1.2041235062914566,
+          "reference": 1.2041235062914566,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "case1_asym_sr",
+      "case_title": "非对称 3x5 核 / 步长 2x3 / 填充 1x2，RGB 超分主用例",
+      "variant_id": "default__shuffle_both_views",
+      "is_single_baseline": false,
+      "is_headline": true,
+      "config": {
+        "variant_id": "default__shuffle_both_views",
+        "part_name": "default",
+        "order_mode": "shuffle",
+        "order_seed": 122,
+        "input_layout": "nhwc_view",
+        "kernel_layout": "kernel_permuted",
+        "is_single_baseline": false,
+        "is_headline": true
+      },
+      "partitions": {
+        "input": {
+          "grid_h": 7,
+          "grid_w": 9,
+          "row_bounds": [
+            0,
+            3,
+            7
+          ],
+          "col_bounds": [
+            0,
+            4,
+            9
+          ],
+          "tiles": [
+            {
+              "tid": 0,
+              "r0": 0,
+              "r1": 3,
+              "c0": 0,
+              "c1": 4
+            },
+            {
+              "tid": 1,
+              "r0": 0,
+              "r1": 3,
+              "c0": 4,
+              "c1": 9
+            },
+            {
+              "tid": 2,
+              "r0": 3,
+              "r1": 7,
+              "c0": 0,
+              "c1": 4
+            },
+            {
+              "tid": 3,
+              "r0": 3,
+              "r1": 7,
+              "c0": 4,
+              "c1": 9
+            }
+          ]
+        },
+        "output": {
+          "grid_h": 13,
+          "grid_w": 25,
+          "row_bounds": [
+            0,
+            5,
+            13
+          ],
+          "col_bounds": [
+            0,
+            7,
+            16,
+            25
+          ],
+          "tiles": [
+            {
+              "tid": 0,
+              "r0": 0,
+              "r1": 5,
+              "c0": 0,
+              "c1": 7
+            },
+            {
+              "tid": 1,
+              "r0": 0,
+              "r1": 5,
+              "c0": 7,
+              "c1": 16
+            },
+            {
+              "tid": 2,
+              "r0": 0,
+              "r1": 5,
+              "c0": 16,
+              "c1": 25
+            },
+            {
+              "tid": 3,
+              "r0": 5,
+              "r1": 13,
+              "c0": 0,
+              "c1": 7
+            },
+            {
+              "tid": 4,
+              "r0": 5,
+              "r1": 13,
+              "c0": 7,
+              "c1": 16
+            },
+            {
+              "tid": 5,
+              "r0": 5,
+              "r1": 13,
+              "c0": 16,
+              "c1": 25
+            }
+          ]
+        }
+      },
+      "n_input_tiles": 4,
+      "n_output_tiles": 6,
+      "n_routes": 12,
+      "seam": {
+        "output_tiles": {
+          "0": {
+            "tile": {
+              "tid": 0,
+              "r0": 0,
+              "r1": 5,
+              "c0": 0,
+              "c1": 7
+            },
+            "pixels_covered_by_ge2_input_patches": 0,
+            "max_route_cover": 1
+          },
+          "1": {
+            "tile": {
+              "tid": 1,
+              "r0": 0,
+              "r1": 5,
+              "c0": 7,
+              "c1": 16
+            },
+            "pixels_covered_by_ge2_input_patches": 10,
+            "max_route_cover": 2
+          },
+          "2": {
+            "tile": {
+              "tid": 2,
+              "r0": 0,
+              "r1": 5,
+              "c0": 16,
+              "c1": 25
+            },
+            "pixels_covered_by_ge2_input_patches": 0,
+            "max_route_cover": 1
+          },
+          "3": {
+            "tile": {
+              "tid": 3,
+              "r0": 5,
+              "r1": 13,
+              "c0": 0,
+              "c1": 7
+            },
+            "pixels_covered_by_ge2_input_patches": 7,
+            "max_route_cover": 2
+          },
+          "4": {
+            "tile": {
+              "tid": 4,
+              "r0": 5,
+              "r1": 13,
+              "c0": 7,
+              "c1": 16
+            },
+            "pixels_covered_by_ge2_input_patches": 23,
+            "max_route_cover": 4
+          },
+          "5": {
+            "tile": {
+              "tid": 5,
+              "r0": 5,
+              "r1": 13,
+              "c0": 16,
+              "c1": 25
+            },
+            "pixels_covered_by_ge2_input_patches": 9,
+            "max_route_cover": 2
+          }
+        },
+        "total_output_cells": 325,
+        "seam_cells_ge2": 49,
+        "max_route_cover": 4
+      },
+      "forward_arrival": [
+        [
+          3,
+          5
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "backward_arrival": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "timing_s": 0.009747,
+      "loss_distributed": 1.2041235062914566,
+      "loss_reference": 1.2041235062914566,
+      "loss_stitched_from_pred": 1.2041235062914566,
+      "labeled_count": 1294,
+      "output_tile_checks": [
+        {
+          "tid": 0,
+          "bounds": {
+            "tid": 0,
+            "r0": 0,
+            "r1": 5,
+            "c0": 0,
+            "c1": 7
+          },
+          "labeled": true,
+          "masked": false,
+          "n_routes_into_tile": 1,
+          "seam_cells_ge2_inputs": 0,
+          "max_abs_err": 2.220446049250313e-16,
+          "max_rel_err": 7.252022556064272e-16,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 1,
+          "bounds": {
+            "tid": 1,
+            "r0": 0,
+            "r1": 5,
+            "c0": 7,
+            "c1": 16
+          },
+          "labeled": true,
+          "masked": true,
+          "n_routes_into_tile": 2,
+          "seam_cells_ge2_inputs": 10,
+          "max_abs_err": 4.440892098500626e-16,
+          "max_rel_err": 8.0060360079058e-16,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 2,
+          "bounds": {
+            "tid": 2,
+            "r0": 0,
+            "r1": 5,
+            "c0": 16,
+            "c1": 25
+          },
+          "labeled": true,
+          "masked": false,
+          "n_routes_into_tile": 1,
+          "seam_cells_ge2_inputs": 0,
+          "max_abs_err": 2.220446049250313e-16,
+          "max_rel_err": 3.408746256662015e-15,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 3,
+          "bounds": {
+            "tid": 3,
+            "r0": 5,
+            "r1": 13,
+            "c0": 0,
+            "c1": 7
+          },
+          "labeled": true,
+          "masked": true,
+          "n_routes_into_tile": 2,
+          "seam_cells_ge2_inputs": 7,
+          "max_abs_err": 2.220446049250313e-16,
+          "max_rel_err": 1.0880650316932614e-15,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 4,
+          "bounds": {
+            "tid": 4,
+            "r0": 5,
+            "r1": 13,
+            "c0": 7,
+            "c1": 16
+          },
+          "labeled": true,
+          "masked": false,
+          "n_routes_into_tile": 4,
+          "seam_cells_ge2_inputs": 23,
+          "max_abs_err": 2.220446049250313e-16,
+          "max_rel_err": 3.572518793382405e-15,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 5,
+          "bounds": {
+            "tid": 5,
+            "r0": 5,
+            "r1": 13,
+            "c0": 16,
+            "c1": 25
+          },
+          "labeled": false,
+          "masked": false,
+          "n_routes_into_tile": 2,
+          "seam_cells_ge2_inputs": 9,
+          "max_abs_err": 4.440892098500626e-16,
+          "max_rel_err": 3.389008820683348e-14,
+          "n_or_fail": 0,
+          "passed": true
+        }
+      ],
+      "input_tile_checks": [
+        {
+          "tid": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "shape": [
+            2,
+            3,
+            3,
+            4
+          ],
+          "local_grad_norm": 0.04301277235409625,
+          "kernel_grad_part_norm": 0.049632147114327695,
+          "max_abs_err": 3.469446951953614e-18,
+          "max_rel_err": 2.5193486131306754e-14,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 1,
+          "origin": [
+            0,
+            4
+          ],
+          "shape": [
+            2,
+            3,
+            3,
+            5
+          ],
+          "local_grad_norm": 0.048979279086016764,
+          "kernel_grad_part_norm": 0.061226347053035,
+          "max_abs_err": 5.204170427930421e-18,
+          "max_rel_err": 1.5954953879317467e-14,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 2,
+          "origin": [
+            3,
+            0
+          ],
+          "shape": [
+            2,
+            3,
+            4,
+            4
+          ],
+          "local_grad_norm": 0.04014319696006626,
+          "kernel_grad_part_norm": 0.05006907851674193,
+          "max_abs_err": 6.938893903907228e-18,
+          "max_rel_err": 1.6204704437006237e-14,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 3,
+          "origin": [
+            3,
+            4
+          ],
+          "shape": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "local_grad_norm": 0.03675370777040045,
+          "kernel_grad_part_norm": 0.03639409742886354,
+          "max_abs_err": 3.469446951953614e-18,
+          "max_rel_err": 1.179978487171479e-14,
+          "n_or_fail": 0,
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "prediction_vs_full_reference": {
+          "n_elements": 1950,
+          "max_abs_err": 4.440892098500626e-16,
+          "max_rel_err_on_nonzero": 3.389008820683348e-14,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            1,
+            11,
+            22
+          ],
+          "worst_rel_index": [
+            0,
+            1,
+            9,
+            20
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "input_gradient_vs_full_reference": {
+          "n_elements": 378,
+          "max_abs_err": 6.938893903907228e-18,
+          "max_rel_err_on_nonzero": 2.5193486131306754e-14,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            1,
+            1,
+            4,
+            3
+          ],
+          "worst_rel_index": [
+            1,
+            2,
+            2,
+            3
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "kernel_gradient_vs_full_reference": {
+          "n_elements": 135,
+          "max_abs_err": 6.938893903907228e-18,
+          "max_rel_err_on_nonzero": 9.050336708290741e-15,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "worst_rel_index": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_vs_full_reference": {
+          "distributed": 1.2041235062914566,
+          "reference": 1.2041235062914566,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_tile_agg_vs_stitched": {
+          "distributed": 1.2041235062914566,
+          "reference": 1.2041235062914566,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_stitched_vs_reference": {
+          "distributed": 1.2041235062914566,
+          "reference": 1.2041235062914566,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "case2_heavy_overlap",
+      "case_title": "高重叠 5x4 核 / 步长 1x2 / 填充 2x1，接缝多片块影响",
+      "variant_id": "single_block",
+      "is_single_baseline": true,
+      "is_headline": false,
+      "config": {
+        "variant_id": "single_block",
+        "part_name": "single",
+        "order_mode": "sorted",
+        "order_seed": 0,
+        "input_layout": "contiguous",
+        "kernel_layout": "kernel_contiguous",
+        "is_single_baseline": true,
+        "is_headline": false
+      },
+      "partitions": {
+        "input": {
+          "grid_h": 5,
+          "grid_w": 6,
+          "row_bounds": [
+            0,
+            5
+          ],
+          "col_bounds": [
+            0,
+            6
+          ],
+          "tiles": [
+            {
+              "tid": 0,
+              "r0": 0,
+              "r1": 5,
+              "c0": 0,
+              "c1": 6
+            }
+          ]
+        },
+        "output": {
+          "grid_h": 5,
+          "grid_w": 12,
+          "row_bounds": [
+            0,
+            5
+          ],
+          "col_bounds": [
+            0,
+            12
+          ],
+          "tiles": [
+            {
+              "tid": 0,
+              "r0": 0,
+              "r1": 5,
+              "c0": 0,
+              "c1": 12
+            }
+          ]
+        }
+      },
+      "n_input_tiles": 1,
+      "n_output_tiles": 1,
+      "n_routes": 1,
+      "seam": {
+        "output_tiles": {
+          "0": {
+            "tile": {
+              "tid": 0,
+              "r0": 0,
+              "r1": 5,
+              "c0": 0,
+              "c1": 12
+            },
+            "pixels_covered_by_ge2_input_patches": 0,
+            "max_route_cover": 1
+          }
+        },
+        "total_output_cells": 60,
+        "seam_cells_ge2": 0,
+        "max_route_cover": 1
+      },
+      "forward_arrival": [
+        [
+          0,
+          0
+        ]
+      ],
+      "backward_arrival": [
+        [
+          0,
+          0
+        ]
+      ],
+      "timing_s": 0.000797,
+      "loss_distributed": 1.8163312455002474,
+      "loss_reference": 1.8163312455002474,
+      "loss_stitched_from_pred": 1.8163312455002474,
+      "labeled_count": 374,
+      "output_tile_checks": [
+        {
+          "tid": 0,
+          "bounds": {
+            "tid": 0,
+            "r0": 0,
+            "r1": 5,
+            "c0": 0,
+            "c1": 12
+          },
+          "labeled": true,
+          "masked": true,
+          "n_routes_into_tile": 1,
+          "seam_cells_ge2_inputs": 0,
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "n_or_fail": 0,
+          "passed": true
+        }
+      ],
+      "input_tile_checks": [
+        {
+          "tid": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "shape": [
+            2,
+            2,
+            5,
+            6
+          ],
+          "local_grad_norm": 0.30033417628368897,
+          "kernel_grad_part_norm": 0.4741727849795625,
+          "max_abs_err": 2.7755575615628914e-17,
+          "max_rel_err": 3.25330189538177e-15,
+          "n_or_fail": 0,
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "prediction_vs_full_reference": {
+          "n_elements": 480,
+          "max_abs_err": 0.0,
+          "max_rel_err_on_nonzero": 0.0,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worst_rel_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "input_gradient_vs_full_reference": {
+          "n_elements": 120,
+          "max_abs_err": 2.7755575615628914e-17,
+          "max_rel_err_on_nonzero": 3.25330189538177e-15,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "worst_rel_index": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "kernel_gradient_vs_full_reference": {
+          "n_elements": 160,
+          "max_abs_err": 2.7755575615628914e-17,
+          "max_rel_err_on_nonzero": 8.863962721643741e-15,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            3,
+            1,
+            0
+          ],
+          "worst_rel_index": [
+            0,
+            1,
+            4,
+            3
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_vs_full_reference": {
+          "distributed": 1.8163312455002474,
+          "reference": 1.8163312455002474,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_tile_agg_vs_stitched": {
+          "distributed": 1.8163312455002474,
+          "reference": 1.8163312455002474,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_stitched_vs_reference": {
+          "distributed": 1.8163312455002474,
+          "reference": 1.8163312455002474,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "case2_heavy_overlap",
+      "case_title": "高重叠 5x4 核 / 步长 1x2 / 填充 2x1，接缝多片块影响",
+      "variant_id": "default__shuffle_both_views",
+      "is_single_baseline": false,
+      "is_headline": true,
+      "config": {
+        "variant_id": "default__shuffle_both_views",
+        "part_name": "default",
+        "order_mode": "shuffle",
+        "order_seed": 223,
+        "input_layout": "nhwc_view",
+        "kernel_layout": "kernel_permuted",
+        "is_single_baseline": false,
+        "is_headline": true
+      },
+      "partitions": {
+        "input": {
+          "grid_h": 5,
+          "grid_w": 6,
+          "row_bounds": [
+            0,
+            2,
+            5
+          ],
+          "col_bounds": [
+            0,
+            3,
+            6
+          ],
+          "tiles": [
+            {
+              "tid": 0,
+              "r0": 0,
+              "r1": 2,
+              "c0": 0,
+              "c1": 3
+            },
+            {
+              "tid": 1,
+              "r0": 0,
+              "r1": 2,
+              "c0": 3,
+              "c1": 6
+            },
+            {
+              "tid": 2,
+              "r0": 2,
+              "r1": 5,
+              "c0": 0,
+              "c1": 3
+            },
+            {
+              "tid": 3,
+              "r0": 2,
+              "r1": 5,
+              "c0": 3,
+              "c1": 6
+            }
+          ]
+        },
+        "output": {
+          "grid_h": 5,
+          "grid_w": 12,
+          "row_bounds": [
+            0,
+            2,
+            5
+          ],
+          "col_bounds": [
+            0,
+            4,
+            8,
+            12
+          ],
+          "tiles": [
+            {
+              "tid": 0,
+              "r0": 0,
+              "r1": 2,
+              "c0": 0,
+              "c1": 4
+            },
+            {
+              "tid": 1,
+              "r0": 0,
+              "r1": 2,
+              "c0": 4,
+              "c1": 8
+            },
+            {
+              "tid": 2,
+              "r0": 0,
+              "r1": 2,
+              "c0": 8,
+              "c1": 12
+            },
+            {
+              "tid": 3,
+              "r0": 2,
+              "r1": 5,
+              "c0": 0,
+              "c1": 4
+            },
+            {
+              "tid": 4,
+              "r0": 2,
+              "r1": 5,
+              "c0": 4,
+              "c1": 8
+            },
+            {
+              "tid": 5,
+              "r0": 2,
+              "r1": 5,
+              "c0": 8,
+              "c1": 12
+            }
+          ]
+        }
+      },
+      "n_input_tiles": 4,
+      "n_output_tiles": 6,
+      "n_routes": 16,
+      "seam": {
+        "output_tiles": {
+          "0": {
+            "tile": {
+              "tid": 0,
+              "r0": 0,
+              "r1": 2,
+              "c0": 0,
+              "c1": 4
+            },
+            "pixels_covered_by_ge2_input_patches": 8,
+            "max_route_cover": 2
+          },
+          "1": {
+            "tile": {
+              "tid": 1,
+              "r0": 0,
+              "r1": 2,
+              "c0": 4,
+              "c1": 8
+            },
+            "pixels_covered_by_ge2_input_patches": 8,
+            "max_route_cover": 4
+          },
+          "2": {
+            "tile": {
+              "tid": 2,
+              "r0": 0,
+              "r1": 2,
+              "c0": 8,
+              "c1": 12
+            },
+            "pixels_covered_by_ge2_input_patches": 8,
+            "max_route_cover": 2
+          },
+          "3": {
+            "tile": {
+              "tid": 3,
+              "r0": 2,
+              "r1": 5,
+              "c0": 0,
+              "c1": 4
+            },
+            "pixels_covered_by_ge2_input_patches": 8,
+            "max_route_cover": 2
+          },
+          "4": {
+            "tile": {
+              "tid": 4,
+              "r0": 2,
+              "r1": 5,
+              "c0": 4,
+              "c1": 8
+            },
+            "pixels_covered_by_ge2_input_patches": 10,
+            "max_route_cover": 4
+          },
+          "5": {
+            "tile": {
+              "tid": 5,
+              "r0": 2,
+              "r1": 5,
+              "c0": 8,
+              "c1": 12
+            },
+            "pixels_covered_by_ge2_input_patches": 8,
+            "max_route_cover": 2
+          }
+        },
+        "total_output_cells": 60,
+        "seam_cells_ge2": 50,
+        "max_route_cover": 4
+      },
+      "forward_arrival": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "backward_arrival": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "timing_s": 0.003455,
+      "loss_distributed": 1.8163312455002474,
+      "loss_reference": 1.8163312455002474,
+      "loss_stitched_from_pred": 1.8163312455002474,
+      "labeled_count": 374,
+      "output_tile_checks": [
+        {
+          "tid": 0,
+          "bounds": {
+            "tid": 0,
+            "r0": 0,
+            "r1": 2,
+            "c0": 0,
+            "c1": 4
+          },
+          "labeled": true,
+          "masked": false,
+          "n_routes_into_tile": 2,
+          "seam_cells_ge2_inputs": 8,
+          "max_abs_err": 4.440892098500626e-16,
+          "max_rel_err": 1.9822105724454127e-14,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 1,
+          "bounds": {
+            "tid": 1,
+            "r0": 0,
+            "r1": 2,
+            "c0": 4,
+            "c1": 8
+          },
+          "labeled": true,
+          "masked": false,
+          "n_routes_into_tile": 4,
+          "seam_cells_ge2_inputs": 8,
+          "max_abs_err": 4.440892098500626e-16,
+          "max_rel_err": 1.2306766246934289e-15,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 2,
+          "bounds": {
+            "tid": 2,
+            "r0": 0,
+            "r1": 2,
+            "c0": 8,
+            "c1": 12
+          },
+          "labeled": false,
+          "masked": false,
+          "n_routes_into_tile": 2,
+          "seam_cells_ge2_inputs": 8,
+          "max_abs_err": 2.220446049250313e-16,
+          "max_rel_err": 4.611914130132252e-15,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 3,
+          "bounds": {
+            "tid": 3,
+            "r0": 2,
+            "r1": 5,
+            "c0": 0,
+            "c1": 4
+          },
+          "labeled": true,
+          "masked": true,
+          "n_routes_into_tile": 2,
+          "seam_cells_ge2_inputs": 8,
+          "max_abs_err": 4.440892098500626e-16,
+          "max_rel_err": 1.818400513239288e-14,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 4,
+          "bounds": {
+            "tid": 4,
+            "r0": 2,
+            "r1": 5,
+            "c0": 4,
+            "c1": 8
+          },
+          "labeled": true,
+          "masked": false,
+          "n_routes_into_tile": 4,
+          "seam_cells_ge2_inputs": 10,
+          "max_abs_err": 8.881784197001252e-16,
+          "max_rel_err": 3.6566342955476056e-15,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 5,
+          "bounds": {
+            "tid": 5,
+            "r0": 2,
+            "r1": 5,
+            "c0": 8,
+            "c1": 12
+          },
+          "labeled": true,
+          "masked": false,
+          "n_routes_into_tile": 2,
+          "seam_cells_ge2_inputs": 8,
+          "max_abs_err": 2.220446049250313e-16,
+          "max_rel_err": 2.1111043840914207e-14,
+          "n_or_fail": 0,
+          "passed": true
+        }
+      ],
+      "input_tile_checks": [
+        {
+          "tid": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "shape": [
+            2,
+            2,
+            2,
+            3
+          ],
+          "local_grad_norm": 0.13234041485013293,
+          "kernel_grad_part_norm": 0.16040574055907073,
+          "max_abs_err": 2.0816681711721685e-17,
+          "max_rel_err": 2.785749562265955e-15,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 1,
+          "origin": [
+            0,
+            3
+          ],
+          "shape": [
+            2,
+            2,
+            2,
+            3
+          ],
+          "local_grad_norm": 0.0985606139664304,
+          "kernel_grad_part_norm": 0.1283018345534968,
+          "max_abs_err": 1.3877787807814457e-17,
+          "max_rel_err": 6.117863621345166e-15,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 2,
+          "origin": [
+            2,
+            0
+          ],
+          "shape": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "local_grad_norm": 0.19934296631780699,
+          "kernel_grad_part_norm": 0.2650599403885406,
+          "max_abs_err": 4.163336342344337e-17,
+          "max_rel_err": 1.280987621306572e-14,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 3,
+          "origin": [
+            2,
+            3
+          ],
+          "shape": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "local_grad_norm": 0.1524297188722548,
+          "kernel_grad_part_norm": 0.20043200086925755,
+          "max_abs_err": 2.7755575615628914e-17,
+          "max_rel_err": 9.787805171609793e-15,
+          "n_or_fail": 0,
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "prediction_vs_full_reference": {
+          "n_elements": 480,
+          "max_abs_err": 8.881784197001252e-16,
+          "max_rel_err_on_nonzero": 2.1111043840914207e-14,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            2,
+            2,
+            5
+          ],
+          "worst_rel_index": [
+            0,
+            0,
+            4,
+            8
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "input_gradient_vs_full_reference": {
+          "n_elements": 120,
+          "max_abs_err": 4.163336342344337e-17,
+          "max_rel_err_on_nonzero": 1.280987621306572e-14,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            0,
+            3,
+            2
+          ],
+          "worst_rel_index": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "kernel_gradient_vs_full_reference": {
+          "n_elements": 160,
+          "max_abs_err": 2.0816681711721685e-17,
+          "max_rel_err_on_nonzero": 3.5455850886574963e-14,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            2,
+            3,
+            0
+          ],
+          "worst_rel_index": [
+            0,
+            1,
+            4,
+            3
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_vs_full_reference": {
+          "distributed": 1.8163312455002474,
+          "reference": 1.8163312455002474,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_tile_agg_vs_stitched": {
+          "distributed": 1.8163312455002474,
+          "reference": 1.8163312455002474,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_stitched_vs_reference": {
+          "distributed": 1.8163312455002474,
+          "reference": 1.8163312455002474,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "case3_batch_wider",
+      "case_title": "批 4 / 通道 4->6，4x2 非对称核 / 步长 2 / 填充 1",
+      "variant_id": "single_block",
+      "is_single_baseline": true,
+      "is_headline": false,
+      "config": {
+        "variant_id": "single_block",
+        "part_name": "single",
+        "order_mode": "sorted",
+        "order_seed": 0,
+        "input_layout": "contiguous",
+        "kernel_layout": "kernel_contiguous",
+        "is_single_baseline": true,
+        "is_headline": false
+      },
+      "partitions": {
+        "input": {
+          "grid_h": 10,
+          "grid_w": 12,
+          "row_bounds": [
+            0,
+            10
+          ],
+          "col_bounds": [
+            0,
+            12
+          ],
+          "tiles": [
+            {
+              "tid": 0,
+              "r0": 0,
+              "r1": 10,
+              "c0": 0,
+              "c1": 12
+            }
+          ]
+        },
+        "output": {
+          "grid_h": 20,
+          "grid_w": 22,
+          "row_bounds": [
+            0,
+            20
+          ],
+          "col_bounds": [
+            0,
+            22
+          ],
+          "tiles": [
+            {
+              "tid": 0,
+              "r0": 0,
+              "r1": 20,
+              "c0": 0,
+              "c1": 22
+            }
+          ]
+        }
+      },
+      "n_input_tiles": 1,
+      "n_output_tiles": 1,
+      "n_routes": 1,
+      "seam": {
+        "output_tiles": {
+          "0": {
+            "tile": {
+              "tid": 0,
+              "r0": 0,
+              "r1": 20,
+              "c0": 0,
+              "c1": 22
+            },
+            "pixels_covered_by_ge2_input_patches": 0,
+            "max_route_cover": 1
+          }
+        },
+        "total_output_cells": 440,
+        "seam_cells_ge2": 0,
+        "max_route_cover": 1
+      },
+      "forward_arrival": [
+        [
+          0,
+          0
+        ]
+      ],
+      "backward_arrival": [
+        [
+          0,
+          0
+        ]
+      ],
+      "timing_s": 0.001469,
+      "loss_distributed": 1.3545321034274989,
+      "loss_reference": 1.3545321034274989,
+      "loss_stitched_from_pred": 1.3545321034274989,
+      "labeled_count": 9090,
+      "output_tile_checks": [
+        {
+          "tid": 0,
+          "bounds": {
+            "tid": 0,
+            "r0": 0,
+            "r1": 20,
+            "c0": 0,
+            "c1": 22
+          },
+          "labeled": true,
+          "masked": true,
+          "n_routes_into_tile": 1,
+          "seam_cells_ge2_inputs": 0,
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "n_or_fail": 0,
+          "passed": true
+        }
+      ],
+      "input_tile_checks": [
+        {
+          "tid": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "shape": [
+            4,
+            4,
+            10,
+            12
+          ],
+          "local_grad_norm": 0.03970283987980962,
+          "kernel_grad_part_norm": 0.14577008058201593,
+          "max_abs_err": 4.336808689942018e-19,
+          "max_rel_err": 1.3064491088482422e-14,
+          "n_or_fail": 0,
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "prediction_vs_full_reference": {
+          "n_elements": 10560,
+          "max_abs_err": 0.0,
+          "max_rel_err_on_nonzero": 0.0,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worst_rel_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "input_gradient_vs_full_reference": {
+          "n_elements": 1920,
+          "max_abs_err": 4.336808689942018e-19,
+          "max_rel_err_on_nonzero": 1.3064491088482422e-14,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            0,
+            7,
+            6
+          ],
+          "worst_rel_index": [
+            2,
+            0,
+            6,
+            5
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "kernel_gradient_vs_full_reference": {
+          "n_elements": 192,
+          "max_abs_err": 3.469446951953614e-18,
+          "max_rel_err_on_nonzero": 1.1024009675054955e-14,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worst_rel_index": [
+            3,
+            5,
+            3,
+            0
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_vs_full_reference": {
+          "distributed": 1.3545321034274989,
+          "reference": 1.3545321034274989,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_tile_agg_vs_stitched": {
+          "distributed": 1.3545321034274989,
+          "reference": 1.3545321034274989,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_stitched_vs_reference": {
+          "distributed": 1.3545321034274989,
+          "reference": 1.3545321034274989,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "case3_batch_wider",
+      "case_title": "批 4 / 通道 4->6，4x2 非对称核 / 步长 2 / 填充 1",
+      "variant_id": "default__shuffle_both_views",
+      "is_single_baseline": false,
+      "is_headline": true,
+      "config": {
+        "variant_id": "default__shuffle_both_views",
+        "part_name": "default",
+        "order_mode": "shuffle",
+        "order_seed": 324,
+        "input_layout": "nhwc_view",
+        "kernel_layout": "kernel_permuted",
+        "is_single_baseline": false,
+        "is_headline": true
+      },
+      "partitions": {
+        "input": {
+          "grid_h": 10,
+          "grid_w": 12,
+          "row_bounds": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "col_bounds": [
+            0,
+            5,
+            12
+          ],
+          "tiles": [
+            {
+              "tid": 0,
+              "r0": 0,
+              "r1": 3,
+              "c0": 0,
+              "c1": 5
+            },
+            {
+              "tid": 1,
+              "r0": 0,
+              "r1": 3,
+              "c0": 5,
+              "c1": 12
+            },
+            {
+              "tid": 2,
+              "r0": 3,
+              "r1": 7,
+              "c0": 0,
+              "c1": 5
+            },
+            {
+              "tid": 3,
+              "r0": 3,
+              "r1": 7,
+              "c0": 5,
+              "c1": 12
+            },
+            {
+              "tid": 4,
+              "r0": 7,
+              "r1": 10,
+              "c0": 0,
+              "c1": 5
+            },
+            {
+              "tid": 5,
+              "r0": 7,
+              "r1": 10,
+              "c0": 5,
+              "c1": 12
+            }
+          ]
+        },
+        "output": {
+          "grid_h": 20,
+          "grid_w": 22,
+          "row_bounds": [
+            0,
+            6,
+            14,
+            20
+          ],
+          "col_bounds": [
+            0,
+            7,
+            15,
+            22
+          ],
+          "tiles": [
+            {
+              "tid": 0,
+              "r0": 0,
+              "r1": 6,
+              "c0": 0,
+              "c1": 7
+            },
+            {
+              "tid": 1,
+              "r0": 0,
+              "r1": 6,
+              "c0": 7,
+              "c1": 15
+            },
+            {
+              "tid": 2,
+              "r0": 0,
+              "r1": 6,
+              "c0": 15,
+              "c1": 22
+            },
+            {
+              "tid": 3,
+              "r0": 6,
+              "r1": 14,
+              "c0": 0,
+              "c1": 7
+            },
+            {
+              "tid": 4,
+              "r0": 6,
+              "r1": 14,
+              "c0": 7,
+              "c1": 15
+            },
+            {
+              "tid": 5,
+              "r0": 6,
+              "r1": 14,
+              "c0": 15,
+              "c1": 22
+            },
+            {
+              "tid": 6,
+              "r0": 14,
+              "r1": 20,
+              "c0": 0,
+              "c1": 7
+            },
+            {
+              "tid": 7,
+              "r0": 14,
+              "r1": 20,
+              "c0": 7,
+              "c1": 15
+            },
+            {
+              "tid": 8,
+              "r0": 14,
+              "r1": 20,
+              "c0": 15,
+              "c1": 22
+            }
+          ]
+        }
+      },
+      "n_input_tiles": 6,
+      "n_output_tiles": 9,
+      "n_routes": 28,
+      "seam": {
+        "output_tiles": {
+          "0": {
+            "tile": {
+              "tid": 0,
+              "r0": 0,
+              "r1": 6,
+              "c0": 0,
+              "c1": 7
+            },
+            "pixels_covered_by_ge2_input_patches": 7,
+            "max_route_cover": 2
+          },
+          "1": {
+            "tile": {
+              "tid": 1,
+              "r0": 0,
+              "r1": 6,
+              "c0": 7,
+              "c1": 15
+            },
+            "pixels_covered_by_ge2_input_patches": 8,
+            "max_route_cover": 2
+          },
+          "2": {
+            "tile": {
+              "tid": 2,
+              "r0": 0,
+              "r1": 6,
+              "c0": 15,
+              "c1": 22
+            },
+            "pixels_covered_by_ge2_input_patches": 7,
+            "max_route_cover": 2
+          },
+          "3": {
+            "tile": {
+              "tid": 3,
+              "r0": 6,
+              "r1": 14,
+              "c0": 0,
+              "c1": 7
+            },
+            "pixels_covered_by_ge2_input_patches": 14,
+            "max_route_cover": 2
+          },
+          "4": {
+            "tile": {
+              "tid": 4,
+              "r0": 6,
+              "r1": 14,
+              "c0": 7,
+              "c1": 15
+            },
+            "pixels_covered_by_ge2_input_patches": 16,
+            "max_route_cover": 2
+          },
+          "5": {
+            "tile": {
+              "tid": 5,
+              "r0": 6,
+              "r1": 14,
+              "c0": 15,
+              "c1": 22
+            },
+            "pixels_covered_by_ge2_input_patches": 14,
+            "max_route_cover": 2
+          },
+          "6": {
+            "tile": {
+              "tid": 6,
+              "r0": 14,
+              "r1": 20,
+              "c0": 0,
+              "c1": 7
+            },
+            "pixels_covered_by_ge2_input_patches": 7,
+            "max_route_cover": 2
+          },
+          "7": {
+            "tile": {
+              "tid": 7,
+              "r0": 14,
+              "r1": 20,
+              "c0": 7,
+              "c1": 15
+            },
+            "pixels_covered_by_ge2_input_patches": 8,
+            "max_route_cover": 2
+          },
+          "8": {
+            "tile": {
+              "tid": 8,
+              "r0": 14,
+              "r1": 20,
+              "c0": 15,
+              "c1": 22
+            },
+            "pixels_covered_by_ge2_input_patches": 7,
+            "max_route_cover": 2
+          }
+        },
+        "total_output_cells": 440,
+        "seam_cells_ge2": 88,
+        "max_route_cover": 2
+      },
+      "forward_arrival": [
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "backward_arrival": [
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "timing_s": 0.009563,
+      "loss_distributed": 1.3545321034274989,
+      "loss_reference": 1.3545321034274989,
+      "loss_stitched_from_pred": 1.3545321034274989,
+      "labeled_count": 9090,
+      "output_tile_checks": [
+        {
+          "tid": 0,
+          "bounds": {
+            "tid": 0,
+            "r0": 0,
+            "r1": 6,
+            "c0": 0,
+            "c1": 7
+          },
+          "labeled": true,
+          "masked": false,
+          "n_routes_into_tile": 2,
+          "seam_cells_ge2_inputs": 7,
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 1,
+          "bounds": {
+            "tid": 1,
+            "r0": 0,
+            "r1": 6,
+            "c0": 7,
+            "c1": 15
+          },
+          "labeled": true,
+          "masked": false,
+          "n_routes_into_tile": 4,
+          "seam_cells_ge2_inputs": 8,
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 2,
+          "bounds": {
+            "tid": 2,
+            "r0": 0,
+            "r1": 6,
+            "c0": 15,
+            "c1": 22
+          },
+          "labeled": true,
+          "masked": false,
+          "n_routes_into_tile": 2,
+          "seam_cells_ge2_inputs": 7,
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 3,
+          "bounds": {
+            "tid": 3,
+            "r0": 6,
+            "r1": 14,
+            "c0": 0,
+            "c1": 7
+          },
+          "labeled": true,
+          "masked": false,
+          "n_routes_into_tile": 3,
+          "seam_cells_ge2_inputs": 14,
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 4,
+          "bounds": {
+            "tid": 4,
+            "r0": 6,
+            "r1": 14,
+            "c0": 7,
+            "c1": 15
+          },
+          "labeled": true,
+          "masked": true,
+          "n_routes_into_tile": 6,
+          "seam_cells_ge2_inputs": 16,
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 5,
+          "bounds": {
+            "tid": 5,
+            "r0": 6,
+            "r1": 14,
+            "c0": 15,
+            "c1": 22
+          },
+          "labeled": true,
+          "masked": false,
+          "n_routes_into_tile": 3,
+          "seam_cells_ge2_inputs": 14,
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 6,
+          "bounds": {
+            "tid": 6,
+            "r0": 14,
+            "r1": 20,
+            "c0": 0,
+            "c1": 7
+          },
+          "labeled": true,
+          "masked": false,
+          "n_routes_into_tile": 2,
+          "seam_cells_ge2_inputs": 7,
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 7,
+          "bounds": {
+            "tid": 7,
+            "r0": 14,
+            "r1": 20,
+            "c0": 7,
+            "c1": 15
+          },
+          "labeled": true,
+          "masked": false,
+          "n_routes_into_tile": 4,
+          "seam_cells_ge2_inputs": 8,
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 8,
+          "bounds": {
+            "tid": 8,
+            "r0": 14,
+            "r1": 20,
+            "c0": 15,
+            "c1": 22
+          },
+          "labeled": false,
+          "masked": false,
+          "n_routes_into_tile": 2,
+          "seam_cells_ge2_inputs": 7,
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "n_or_fail": 0,
+          "passed": true
+        }
+      ],
+      "input_tile_checks": [
+        {
+          "tid": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "shape": [
+            4,
+            4,
+            3,
+            5
+          ],
+          "local_grad_norm": 0.014952688666838763,
+          "kernel_grad_part_norm": 0.024417240990754187,
+          "max_abs_err": 1.3010426069826053e-18,
+          "max_rel_err": 7.013298536459162e-15,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 1,
+          "origin": [
+            0,
+            5
+          ],
+          "shape": [
+            4,
+            4,
+            3,
+            7
+          ],
+          "local_grad_norm": 0.017415156194649343,
+          "kernel_grad_part_norm": 0.030889306943977495,
+          "max_abs_err": 1.734723475976807e-18,
+          "max_rel_err": 1.664312110562973e-14,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 2,
+          "origin": [
+            3,
+            0
+          ],
+          "shape": [
+            4,
+            4,
+            4,
+            5
+          ],
+          "local_grad_norm": 0.017833421855250768,
+          "kernel_grad_part_norm": 0.03371700657598751,
+          "max_abs_err": 1.734723475976807e-18,
+          "max_rel_err": 6.274820295091407e-15,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 3,
+          "origin": [
+            3,
+            5
+          ],
+          "shape": [
+            4,
+            4,
+            4,
+            7
+          ],
+          "local_grad_norm": 0.020011894740654738,
+          "kernel_grad_part_norm": 0.04192388495671979,
+          "max_abs_err": 8.673617379884035e-19,
+          "max_rel_err": 5.87902098981709e-14,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 4,
+          "origin": [
+            7,
+            0
+          ],
+          "shape": [
+            4,
+            4,
+            3,
+            5
+          ],
+          "local_grad_norm": 0.013934329235659312,
+          "kernel_grad_part_norm": 0.02387126668817954,
+          "max_abs_err": 8.673617379884035e-19,
+          "max_rel_err": 9.165240137986343e-15,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 5,
+          "origin": [
+            7,
+            5
+          ],
+          "shape": [
+            4,
+            4,
+            3,
+            7
+          ],
+          "local_grad_norm": 0.011694978984343244,
+          "kernel_grad_part_norm": 0.018222155879084583,
+          "max_abs_err": 8.673617379884035e-19,
+          "max_rel_err": 2.2604156330389228e-14,
+          "n_or_fail": 0,
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "prediction_vs_full_reference": {
+          "n_elements": 10560,
+          "max_abs_err": 0.0,
+          "max_rel_err_on_nonzero": 0.0,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worst_rel_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "input_gradient_vs_full_reference": {
+          "n_elements": 1920,
+          "max_abs_err": 1.734723475976807e-18,
+          "max_rel_err_on_nonzero": 5.87902098981709e-14,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            1,
+            3,
+            3
+          ],
+          "worst_rel_index": [
+            2,
+            0,
+            6,
+            5
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "kernel_gradient_vs_full_reference": {
+          "n_elements": 192,
+          "max_abs_err": 6.938893903907228e-18,
+          "max_rel_err_on_nonzero": 3.858403386269234e-14,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "worst_rel_index": [
+            3,
+            5,
+            3,
+            0
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_vs_full_reference": {
+          "distributed": 1.3545321034274989,
+          "reference": 1.3545321034274989,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_tile_agg_vs_stitched": {
+          "distributed": 1.3545321034274989,
+          "reference": 1.3545321034274989,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_stitched_vs_reference": {
+          "distributed": 1.3545321034274989,
+          "reference": 1.3545321034274989,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "case4_stride_gaps",
+      "case_title": "步长大于核导致原始散射有空洞：3x2 步长 / 2x3 核 / 填充 1x2",
+      "variant_id": "single_block",
+      "is_single_baseline": true,
+      "is_headline": false,
+      "config": {
+        "variant_id": "single_block",
+        "part_name": "single",
+        "order_mode": "sorted",
+        "order_seed": 0,
+        "input_layout": "contiguous",
+        "kernel_layout": "kernel_contiguous",
+        "is_single_baseline": true,
+        "is_headline": false
+      },
+      "partitions": {
+        "input": {
+          "grid_h": 4,
+          "grid_w": 5,
+          "row_bounds": [
+            0,
+            4
+          ],
+          "col_bounds": [
+            0,
+            5
+          ],
+          "tiles": [
+            {
+              "tid": 0,
+              "r0": 0,
+              "r1": 4,
+              "c0": 0,
+              "c1": 5
+            }
+          ]
+        },
+        "output": {
+          "grid_h": 9,
+          "grid_w": 7,
+          "row_bounds": [
+            0,
+            9
+          ],
+          "col_bounds": [
+            0,
+            7
+          ],
+          "tiles": [
+            {
+              "tid": 0,
+              "r0": 0,
+              "r1": 9,
+              "c0": 0,
+              "c1": 7
+            }
+          ]
+        }
+      },
+      "n_input_tiles": 1,
+      "n_output_tiles": 1,
+      "n_routes": 1,
+      "seam": {
+        "output_tiles": {
+          "0": {
+            "tile": {
+              "tid": 0,
+              "r0": 0,
+              "r1": 9,
+              "c0": 0,
+              "c1": 7
+            },
+            "pixels_covered_by_ge2_input_patches": 0,
+            "max_route_cover": 1
+          }
+        },
+        "total_output_cells": 63,
+        "seam_cells_ge2": 0,
+        "max_route_cover": 1
+      },
+      "forward_arrival": [
+        [
+          0,
+          0
+        ]
+      ],
+      "backward_arrival": [
+        [
+          0,
+          0
+        ]
+      ],
+      "timing_s": 0.001041,
+      "loss_distributed": 1.1816410118975933,
+      "loss_reference": 1.1816410118975933,
+      "loss_stitched_from_pred": 1.1816410118975933,
+      "labeled_count": 362,
+      "output_tile_checks": [
+        {
+          "tid": 0,
+          "bounds": {
+            "tid": 0,
+            "r0": 0,
+            "r1": 9,
+            "c0": 0,
+            "c1": 7
+          },
+          "labeled": true,
+          "masked": true,
+          "n_routes_into_tile": 1,
+          "seam_cells_ge2_inputs": 0,
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "n_or_fail": 0,
+          "passed": true
+        }
+      ],
+      "input_tile_checks": [
+        {
+          "tid": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "shape": [
+            3,
+            2,
+            4,
+            5
+          ],
+          "local_grad_norm": 0.06787597273342048,
+          "kernel_grad_part_norm": 0.09034920262931434,
+          "max_abs_err": 2.6020852139652106e-18,
+          "max_rel_err": 5.436233875996146e-15,
+          "n_or_fail": 0,
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "prediction_vs_full_reference": {
+          "n_elements": 567,
+          "max_abs_err": 0.0,
+          "max_rel_err_on_nonzero": 0.0,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worst_rel_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "input_gradient_vs_full_reference": {
+          "n_elements": 120,
+          "max_abs_err": 2.6020852139652106e-18,
+          "max_rel_err_on_nonzero": 5.436233875996146e-15,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "worst_rel_index": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "kernel_gradient_vs_full_reference": {
+          "n_elements": 36,
+          "max_abs_err": 3.469446951953614e-18,
+          "max_rel_err_on_nonzero": 1.4612942725140214e-15,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "worst_rel_index": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_vs_full_reference": {
+          "distributed": 1.1816410118975933,
+          "reference": 1.1816410118975933,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_tile_agg_vs_stitched": {
+          "distributed": 1.1816410118975933,
+          "reference": 1.1816410118975933,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_stitched_vs_reference": {
+          "distributed": 1.1816410118975933,
+          "reference": 1.1816410118975933,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "case4_stride_gaps",
+      "case_title": "步长大于核导致原始散射有空洞：3x2 步长 / 2x3 核 / 填充 1x2",
+      "variant_id": "default__shuffle_both_views",
+      "is_single_baseline": false,
+      "is_headline": true,
+      "config": {
+        "variant_id": "default__shuffle_both_views",
+        "part_name": "default",
+        "order_mode": "shuffle",
+        "order_seed": 425,
+        "input_layout": "nhwc_view",
+        "kernel_layout": "kernel_permuted",
+        "is_single_baseline": false,
+        "is_headline": true
+      },
+      "partitions": {
+        "input": {
+          "grid_h": 4,
+          "grid_w": 5,
+          "row_bounds": [
+            0,
+            2,
+            4
+          ],
+          "col_bounds": [
+            0,
+            2,
+            5
+          ],
+          "tiles": [
+            {
+              "tid": 0,
+              "r0": 0,
+              "r1": 2,
+              "c0": 0,
+              "c1": 2
+            },
+            {
+              "tid": 1,
+              "r0": 0,
+              "r1": 2,
+              "c0": 2,
+              "c1": 5
+            },
+            {
+              "tid": 2,
+              "r0": 2,
+              "r1": 4,
+              "c0": 0,
+              "c1": 2
+            },
+            {
+              "tid": 3,
+              "r0": 2,
+              "r1": 4,
+              "c0": 2,
+              "c1": 5
+            }
+          ]
+        },
+        "output": {
+          "grid_h": 9,
+          "grid_w": 7,
+          "row_bounds": [
+            0,
+            4,
+            9
+          ],
+          "col_bounds": [
+            0,
+            3,
+            7
+          ],
+          "tiles": [
+            {
+              "tid": 0,
+              "r0": 0,
+              "r1": 4,
+              "c0": 0,
+              "c1": 3
+            },
+            {
+              "tid": 1,
+              "r0": 0,
+              "r1": 4,
+              "c0": 3,
+              "c1": 7
+            },
+            {
+              "tid": 2,
+              "r0": 4,
+              "r1": 9,
+              "c0": 0,
+              "c1": 3
+            },
+            {
+              "tid": 3,
+              "r0": 4,
+              "r1": 9,
+              "c0": 3,
+              "c1": 7
+            }
+          ]
+        }
+      },
+      "n_input_tiles": 4,
+      "n_output_tiles": 4,
+      "n_routes": 6,
+      "seam": {
+        "output_tiles": {
+          "0": {
+            "tile": {
+              "tid": 0,
+              "r0": 0,
+              "r1": 4,
+              "c0": 0,
+              "c1": 3
+            },
+            "pixels_covered_by_ge2_input_patches": 4,
+            "max_route_cover": 2
+          },
+          "1": {
+            "tile": {
+              "tid": 1,
+              "r0": 0,
+              "r1": 4,
+              "c0": 3,
+              "c1": 7
+            },
+            "pixels_covered_by_ge2_input_patches": 0,
+            "max_route_cover": 1
+          },
+          "2": {
+            "tile": {
+              "tid": 2,
+              "r0": 4,
+              "r1": 9,
+              "c0": 0,
+              "c1": 3
+            },
+            "pixels_covered_by_ge2_input_patches": 4,
+            "max_route_cover": 2
+          },
+          "3": {
+            "tile": {
+              "tid": 3,
+              "r0": 4,
+              "r1": 9,
+              "c0": 3,
+              "c1": 7
+            },
+            "pixels_covered_by_ge2_input_patches": 0,
+            "max_route_cover": 1
+          }
+        },
+        "total_output_cells": 63,
+        "seam_cells_ge2": 8,
+        "max_route_cover": 2
+      },
+      "forward_arrival": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "backward_arrival": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "timing_s": 0.005375,
+      "loss_distributed": 1.1816410118975933,
+      "loss_reference": 1.1816410118975933,
+      "loss_stitched_from_pred": 1.1816410118975933,
+      "labeled_count": 362,
+      "output_tile_checks": [
+        {
+          "tid": 0,
+          "bounds": {
+            "tid": 0,
+            "r0": 0,
+            "r1": 4,
+            "c0": 0,
+            "c1": 3
+          },
+          "labeled": true,
+          "masked": true,
+          "n_routes_into_tile": 2,
+          "seam_cells_ge2_inputs": 4,
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 1,
+          "bounds": {
+            "tid": 1,
+            "r0": 0,
+            "r1": 4,
+            "c0": 3,
+            "c1": 7
+          },
+          "labeled": true,
+          "masked": false,
+          "n_routes_into_tile": 1,
+          "seam_cells_ge2_inputs": 0,
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 2,
+          "bounds": {
+            "tid": 2,
+            "r0": 4,
+            "r1": 9,
+            "c0": 0,
+            "c1": 3
+          },
+          "labeled": true,
+          "masked": false,
+          "n_routes_into_tile": 2,
+          "seam_cells_ge2_inputs": 4,
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 3,
+          "bounds": {
+            "tid": 3,
+            "r0": 4,
+            "r1": 9,
+            "c0": 3,
+            "c1": 7
+          },
+          "labeled": false,
+          "masked": false,
+          "n_routes_into_tile": 1,
+          "seam_cells_ge2_inputs": 0,
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "n_or_fail": 0,
+          "passed": true
+        }
+      ],
+      "input_tile_checks": [
+        {
+          "tid": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "shape": [
+            3,
+            2,
+            2,
+            2
+          ],
+          "local_grad_norm": 0.027214061780705144,
+          "kernel_grad_part_norm": 0.034425985923251384,
+          "max_abs_err": 2.6020852139652106e-18,
+          "max_rel_err": 1.6308701627988437e-14,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 1,
+          "origin": [
+            0,
+            2
+          ],
+          "shape": [
+            3,
+            2,
+            2,
+            3
+          ],
+          "local_grad_norm": 0.051974291490277644,
+          "kernel_grad_part_norm": 0.062325253723729934,
+          "max_abs_err": 2.6020852139652106e-18,
+          "max_rel_err": 1.5695338230192823e-15,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 2,
+          "origin": [
+            2,
+            0
+          ],
+          "shape": [
+            3,
+            2,
+            2,
+            2
+          ],
+          "local_grad_norm": 0.03270748656086077,
+          "kernel_grad_part_norm": 0.04047987335728266,
+          "max_abs_err": 2.6020852139652106e-18,
+          "max_rel_err": 7.104994377886103e-16,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 3,
+          "origin": [
+            2,
+            2
+          ],
+          "shape": [
+            3,
+            2,
+            2,
+            3
+          ],
+          "local_grad_norm": 0.009769128050075364,
+          "kernel_grad_part_norm": 0.01929882008051596,
+          "max_abs_err": 8.673617379884035e-19,
+          "max_rel_err": 3.1054429875368835e-16,
+          "n_or_fail": 0,
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "prediction_vs_full_reference": {
+          "n_elements": 567,
+          "max_abs_err": 0.0,
+          "max_rel_err_on_nonzero": 0.0,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worst_rel_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "input_gradient_vs_full_reference": {
+          "n_elements": 120,
+          "max_abs_err": 2.6020852139652106e-18,
+          "max_rel_err_on_nonzero": 1.6308701627988437e-14,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "worst_rel_index": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "kernel_gradient_vs_full_reference": {
+          "n_elements": 36,
+          "max_abs_err": 6.938893903907228e-18,
+          "max_rel_err_on_nonzero": 2.357016448770351e-15,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            2,
+            0,
+            2
+          ],
+          "worst_rel_index": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_vs_full_reference": {
+          "distributed": 1.1816410118975933,
+          "reference": 1.1816410118975933,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_tile_agg_vs_stitched": {
+          "distributed": 1.1816410118975933,
+          "reference": 1.1816410118975933,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_stitched_vs_reference": {
+          "distributed": 1.1816410118975933,
+          "reference": 1.1816410118975933,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "case5_sparse_label_routing",
+      "case_title": "仅标注一个输出片块：验证跨端梯度路由与接缝多输入端贡献",
+      "variant_id": "single_block",
+      "is_single_baseline": true,
+      "is_headline": false,
+      "config": {
+        "variant_id": "single_block",
+        "part_name": "single",
+        "order_mode": "sorted",
+        "order_seed": 0,
+        "input_layout": "contiguous",
+        "kernel_layout": "kernel_contiguous",
+        "is_single_baseline": true,
+        "is_headline": false
+      },
+      "partitions": {
+        "input": {
+          "grid_h": 7,
+          "grid_w": 9,
+          "row_bounds": [
+            0,
+            7
+          ],
+          "col_bounds": [
+            0,
+            9
+          ],
+          "tiles": [
+            {
+              "tid": 0,
+              "r0": 0,
+              "r1": 7,
+              "c0": 0,
+              "c1": 9
+            }
+          ]
+        },
+        "output": {
+          "grid_h": 13,
+          "grid_w": 25,
+          "row_bounds": [
+            0,
+            13
+          ],
+          "col_bounds": [
+            0,
+            25
+          ],
+          "tiles": [
+            {
+              "tid": 0,
+              "r0": 0,
+              "r1": 13,
+              "c0": 0,
+              "c1": 25
+            }
+          ]
+        }
+      },
+      "n_input_tiles": 1,
+      "n_output_tiles": 1,
+      "n_routes": 1,
+      "seam": {
+        "output_tiles": {
+          "0": {
+            "tile": {
+              "tid": 0,
+              "r0": 0,
+              "r1": 13,
+              "c0": 0,
+              "c1": 25
+            },
+            "pixels_covered_by_ge2_input_patches": 0,
+            "max_route_cover": 1
+          }
+        },
+        "total_output_cells": 325,
+        "seam_cells_ge2": 0,
+        "max_route_cover": 1
+      },
+      "forward_arrival": [
+        [
+          0,
+          0
+        ]
+      ],
+      "backward_arrival": [
+        [
+          0,
+          0
+        ]
+      ],
+      "timing_s": 0.000913,
+      "loss_distributed": 1.5071961907831688,
+      "loss_reference": 1.5071961907831688,
+      "loss_stitched_from_pred": 1.5071961907831688,
+      "labeled_count": 468,
+      "output_tile_checks": [
+        {
+          "tid": 0,
+          "bounds": {
+            "tid": 0,
+            "r0": 0,
+            "r1": 13,
+            "c0": 0,
+            "c1": 25
+          },
+          "labeled": true,
+          "masked": true,
+          "n_routes_into_tile": 1,
+          "seam_cells_ge2_inputs": 0,
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "n_or_fail": 0,
+          "passed": true
+        }
+      ],
+      "input_tile_checks": [
+        {
+          "tid": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "shape": [
+            2,
+            3,
+            7,
+            9
+          ],
+          "local_grad_norm": 0.16378880649040267,
+          "kernel_grad_part_norm": 0.2639071955717027,
+          "max_abs_err": 1.0408340855860843e-17,
+          "max_rel_err": 1.8017520758228783e-15,
+          "n_or_fail": 0,
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "prediction_vs_full_reference": {
+          "n_elements": 1950,
+          "max_abs_err": 0.0,
+          "max_rel_err_on_nonzero": 0.0,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "worst_rel_index": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "input_gradient_vs_full_reference": {
+          "n_elements": 378,
+          "max_abs_err": 1.0408340855860843e-17,
+          "max_rel_err_on_nonzero": 1.8017520758228783e-15,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            1,
+            0,
+            2,
+            7
+          ],
+          "worst_rel_index": [
+            1,
+            0,
+            2,
+            8
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "kernel_gradient_vs_full_reference": {
+          "n_elements": 135,
+          "max_abs_err": 1.3877787807814457e-17,
+          "max_rel_err_on_nonzero": 1.0469630920860173e-14,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            1,
+            0,
+            2,
+            1
+          ],
+          "worst_rel_index": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_vs_full_reference": {
+          "distributed": 1.5071961907831688,
+          "reference": 1.5071961907831688,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_tile_agg_vs_stitched": {
+          "distributed": 1.5071961907831688,
+          "reference": 1.5071961907831688,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_stitched_vs_reference": {
+          "distributed": 1.5071961907831688,
+          "reference": 1.5071961907831688,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "case5_sparse_label_routing",
+      "case_title": "仅标注一个输出片块：验证跨端梯度路由与接缝多输入端贡献",
+      "variant_id": "default__shuffle_both_views",
+      "is_single_baseline": false,
+      "is_headline": true,
+      "config": {
+        "variant_id": "default__shuffle_both_views",
+        "part_name": "default",
+        "order_mode": "shuffle",
+        "order_seed": 526,
+        "input_layout": "nhwc_view",
+        "kernel_layout": "kernel_permuted",
+        "is_single_baseline": false,
+        "is_headline": true
+      },
+      "partitions": {
+        "input": {
+          "grid_h": 7,
+          "grid_w": 9,
+          "row_bounds": [
+            0,
+            3,
+            7
+          ],
+          "col_bounds": [
+            0,
+            4,
+            9
+          ],
+          "tiles": [
+            {
+              "tid": 0,
+              "r0": 0,
+              "r1": 3,
+              "c0": 0,
+              "c1": 4
+            },
+            {
+              "tid": 1,
+              "r0": 0,
+              "r1": 3,
+              "c0": 4,
+              "c1": 9
+            },
+            {
+              "tid": 2,
+              "r0": 3,
+              "r1": 7,
+              "c0": 0,
+              "c1": 4
+            },
+            {
+              "tid": 3,
+              "r0": 3,
+              "r1": 7,
+              "c0": 4,
+              "c1": 9
+            }
+          ]
+        },
+        "output": {
+          "grid_h": 13,
+          "grid_w": 25,
+          "row_bounds": [
+            0,
+            6,
+            13
+          ],
+          "col_bounds": [
+            0,
+            12,
+            25
+          ],
+          "tiles": [
+            {
+              "tid": 0,
+              "r0": 0,
+              "r1": 6,
+              "c0": 0,
+              "c1": 12
+            },
+            {
+              "tid": 1,
+              "r0": 0,
+              "r1": 6,
+              "c0": 12,
+              "c1": 25
+            },
+            {
+              "tid": 2,
+              "r0": 6,
+              "r1": 13,
+              "c0": 0,
+              "c1": 12
+            },
+            {
+              "tid": 3,
+              "r0": 6,
+              "r1": 13,
+              "c0": 12,
+              "c1": 25
+            }
+          ]
+        }
+      },
+      "n_input_tiles": 4,
+      "n_output_tiles": 4,
+      "n_routes": 9,
+      "seam": {
+        "output_tiles": {
+          "0": {
+            "tile": {
+              "tid": 0,
+              "r0": 0,
+              "r1": 6,
+              "c0": 0,
+              "c1": 12
+            },
+            "pixels_covered_by_ge2_input_patches": 22,
+            "max_route_cover": 4
+          },
+          "1": {
+            "tile": {
+              "tid": 1,
+              "r0": 0,
+              "r1": 6,
+              "c0": 12,
+              "c1": 25
+            },
+            "pixels_covered_by_ge2_input_patches": 13,
+            "max_route_cover": 2
+          },
+          "2": {
+            "tile": {
+              "tid": 2,
+              "r0": 6,
+              "r1": 13,
+              "c0": 0,
+              "c1": 12
+            },
+            "pixels_covered_by_ge2_input_patches": 14,
+            "max_route_cover": 2
+          },
+          "3": {
+            "tile": {
+              "tid": 3,
+              "r0": 6,
+              "r1": 13,
+              "c0": 12,
+              "c1": 25
+            },
+            "pixels_covered_by_ge2_input_patches": 0,
+            "max_route_cover": 1
+          }
+        },
+        "total_output_cells": 325,
+        "seam_cells_ge2": 49,
+        "max_route_cover": 4
+      },
+      "forward_arrival": [
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "backward_arrival": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "timing_s": 0.003247,
+      "loss_distributed": 1.5071961907831692,
+      "loss_reference": 1.5071961907831688,
+      "loss_stitched_from_pred": 1.507196190783169,
+      "labeled_count": 468,
+      "output_tile_checks": [
+        {
+          "tid": 0,
+          "bounds": {
+            "tid": 0,
+            "r0": 0,
+            "r1": 6,
+            "c0": 0,
+            "c1": 12
+          },
+          "labeled": false,
+          "masked": false,
+          "n_routes_into_tile": 4,
+          "seam_cells_ge2_inputs": 22,
+          "max_abs_err": 2.220446049250313e-16,
+          "max_rel_err": 9.545670859241096e-15,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 1,
+          "bounds": {
+            "tid": 1,
+            "r0": 0,
+            "r1": 6,
+            "c0": 12,
+            "c1": 25
+          },
+          "labeled": true,
+          "masked": false,
+          "n_routes_into_tile": 2,
+          "seam_cells_ge2_inputs": 13,
+          "max_abs_err": 2.220446049250313e-16,
+          "max_rel_err": 4.197976216901985e-15,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 2,
+          "bounds": {
+            "tid": 2,
+            "r0": 6,
+            "r1": 13,
+            "c0": 0,
+            "c1": 12
+          },
+          "labeled": false,
+          "masked": false,
+          "n_routes_into_tile": 2,
+          "seam_cells_ge2_inputs": 14,
+          "max_abs_err": 4.440892098500626e-16,
+          "max_rel_err": 3.3534292682363484e-14,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 3,
+          "bounds": {
+            "tid": 3,
+            "r0": 6,
+            "r1": 13,
+            "c0": 12,
+            "c1": 25
+          },
+          "labeled": false,
+          "masked": false,
+          "n_routes_into_tile": 1,
+          "seam_cells_ge2_inputs": 0,
+          "max_abs_err": 8.881784197001252e-16,
+          "max_rel_err": 2.854682214223287e-15,
+          "n_or_fail": 0,
+          "passed": true
+        }
+      ],
+      "input_tile_checks": [
+        {
+          "tid": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "shape": [
+            2,
+            3,
+            3,
+            4
+          ],
+          "local_grad_norm": 0.0,
+          "kernel_grad_part_norm": 0.0,
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 1,
+          "origin": [
+            0,
+            4
+          ],
+          "shape": [
+            2,
+            3,
+            3,
+            5
+          ],
+          "local_grad_norm": 0.15985775641529842,
+          "kernel_grad_part_norm": 0.2561046813982473,
+          "max_abs_err": 1.734723475976807e-17,
+          "max_rel_err": 2.802725451280033e-15,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 2,
+          "origin": [
+            3,
+            0
+          ],
+          "shape": [
+            2,
+            3,
+            4,
+            4
+          ],
+          "local_grad_norm": 0.0,
+          "kernel_grad_part_norm": 0.0,
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "n_or_fail": 0,
+          "passed": true
+        },
+        {
+          "tid": 3,
+          "origin": [
+            3,
+            4
+          ],
+          "shape": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "local_grad_norm": 0.03566890586235707,
+          "kernel_grad_part_norm": 0.05432234692635553,
+          "max_abs_err": 3.469446951953614e-18,
+          "max_rel_err": 9.733413801441717e-16,
+          "n_or_fail": 0,
+          "passed": true
+        }
+      ],
+      "metrics": {
+        "prediction_vs_full_reference": {
+          "n_elements": 1950,
+          "max_abs_err": 8.881784197001252e-16,
+          "max_rel_err_on_nonzero": 3.3534292682363484e-14,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            0,
+            1,
+            7,
+            16
+          ],
+          "worst_rel_index": [
+            0,
+            2,
+            11,
+            1
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "input_gradient_vs_full_reference": {
+          "n_elements": 378,
+          "max_abs_err": 1.734723475976807e-17,
+          "max_rel_err_on_nonzero": 2.802725451280033e-15,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            1,
+            0,
+            2,
+            7
+          ],
+          "worst_rel_index": [
+            1,
+            0,
+            2,
+            8
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "kernel_gradient_vs_full_reference": {
+          "n_elements": 135,
+          "max_abs_err": 1.3877787807814457e-17,
+          "max_rel_err_on_nonzero": 1.0469630920860173e-14,
+          "n_abs_fail": 0,
+          "n_or_fail": 0,
+          "worst_abs_index": [
+            1,
+            0,
+            0,
+            2
+          ],
+          "worst_rel_index": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "allclose_atol_rtol": true,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_vs_full_reference": {
+          "distributed": 1.5071961907831692,
+          "reference": 1.5071961907831688,
+          "abs_err": 4.440892098500626e-16,
+          "rel_err": 2.946459210590926e-16,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_tile_agg_vs_stitched": {
+          "distributed": 1.5071961907831692,
+          "reference": 1.507196190783169,
+          "abs_err": 2.220446049250313e-16,
+          "rel_err": 1.4732296052954628e-16,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        },
+        "loss_stitched_vs_reference": {
+          "distributed": 1.507196190783169,
+          "reference": 1.5071961907831688,
+          "abs_err": 2.220446049250313e-16,
+          "rel_err": 1.473229605295463e-16,
+          "passed_or_gate": true,
+          "atol": 1e-08,
+          "rtol": 1e-06
+        }
+      },
+      "passed": true
+    }
+  ],
+  "failure_bundles": []
+}

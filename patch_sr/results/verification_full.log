@@ -1,0 +1,128 @@
+[verify] torch=2.7.1+cpu python=3.11.2 arch=aarch64 cases=5 quick=False
+
+=== case1_asym_sr：非对称 3x5 核 / 步长 2x3 / 填充 1x2，RGB 超分主用例 ===
+  整图参考: out=(13, 25) K=1294 loss=1.20412350629
+  [PASS] single_block                               predA=0.00e+00 gxA=1.73e-18 gwA=3.47e-18 lossE=0.0e+00 (195ms)
+  [PASS] default__sorted_contig                     predA=2.22e-16 gxA=1.73e-18 gwA=6.94e-18 lossE=0.0e+00 (10ms)
+  [PASS] default__shuffle_s101_contig               predA=2.22e-16 gxA=1.73e-18 gwA=6.94e-18 lossE=0.0e+00 (6ms)
+  [PASS] default__reverse_contig                    predA=2.22e-16 gxA=1.73e-18 gwA=6.94e-18 lossE=0.0e+00 (9ms)
+  [PASS] default__shuffle_guard_view                predA=2.22e-16 gxA=1.73e-18 gwA=6.94e-18 lossE=0.0e+00 (7ms)
+  [PASS] default__shuffle_nhwc_view                 predA=4.44e-16 gxA=6.94e-18 gwA=6.94e-18 lossE=0.0e+00 (4ms)
+  [PASS] default__sorted_kernel_tapguard            predA=2.22e-16 gxA=1.73e-18 gwA=6.94e-18 lossE=0.0e+00 (7ms)
+  [PASS] default__shuffle_both_views                predA=4.44e-16 gxA=6.94e-18 gwA=6.94e-18 lossE=0.0e+00 (7ms)
+         headline artifact -> /workspace/patch_sr/results/artifacts/case1_asym_sr__headline.pt
+  [PASS] fine_3x3_in_3x4_out__sorted_contig         predA=4.44e-16 gxA=1.73e-18 gwA=6.94e-18 lossE=2.2e-16 (16ms)
+  [PASS] fine_3x3_in_3x4_out__shuffle_s101_contig   predA=4.44e-16 gxA=2.60e-18 gwA=6.94e-18 lossE=2.2e-16 (16ms)
+  [PASS] fine_3x3_in_3x4_out__reverse_contig        predA=4.44e-16 gxA=1.73e-18 gwA=6.94e-18 lossE=2.2e-16 (8ms)
+  [PASS] fine_3x3_in_3x4_out__shuffle_guard_view    predA=4.44e-16 gxA=2.60e-18 gwA=6.94e-18 lossE=2.2e-16 (8ms)
+  [PASS] fine_3x3_in_3x4_out__shuffle_nhwc_view     predA=4.44e-16 gxA=6.94e-18 gwA=6.94e-18 lossE=2.2e-16 (8ms)
+  [PASS] fine_3x3_in_3x4_out__sorted_kernel_tapguard predA=4.44e-16 gxA=1.73e-18 gwA=6.94e-18 lossE=2.2e-16 (9ms)
+  [PASS] fine_3x3_in_3x4_out__shuffle_both_views    predA=4.44e-16 gxA=6.94e-18 gwA=6.94e-18 lossE=2.2e-16 (8ms)
+  [PASS] coarse_2x2_in_2x3_out__sorted_contig       predA=4.44e-16 gxA=1.73e-18 gwA=6.94e-18 lossE=0.0e+00 (4ms)
+  [PASS] coarse_2x2_in_2x3_out__shuffle_s101_contig predA=4.44e-16 gxA=1.73e-18 gwA=6.94e-18 lossE=0.0e+00 (7ms)
+  [PASS] coarse_2x2_in_2x3_out__reverse_contig      predA=4.44e-16 gxA=1.73e-18 gwA=6.94e-18 lossE=0.0e+00 (4ms)
+  [PASS] coarse_2x2_in_2x3_out__shuffle_guard_view  predA=4.44e-16 gxA=1.73e-18 gwA=6.94e-18 lossE=0.0e+00 (4ms)
+  [PASS] coarse_2x2_in_2x3_out__shuffle_nhwc_view   predA=4.44e-16 gxA=6.94e-18 gwA=6.94e-18 lossE=2.2e-16 (3ms)
+  [PASS] coarse_2x2_in_2x3_out__sorted_kernel_tapguard predA=4.44e-16 gxA=1.73e-18 gwA=6.94e-18 lossE=0.0e+00 (4ms)
+  [PASS] coarse_2x2_in_2x3_out__shuffle_both_views  predA=4.44e-16 gxA=6.94e-18 gwA=6.94e-18 lossE=2.2e-16 (3ms)
+
+=== case2_heavy_overlap：高重叠 5x4 核 / 步长 1x2 / 填充 2x1，接缝多片块影响 ===
+  整图参考: out=(5, 12) K=374 loss=1.8163312455
+  [PASS] single_block                               predA=0.00e+00 gxA=2.78e-17 gwA=2.78e-17 lossE=0.0e+00 (1ms)
+  [PASS] default__sorted_contig                     predA=8.88e-16 gxA=2.78e-17 gwA=2.08e-17 lossE=0.0e+00 (3ms)
+  [PASS] default__shuffle_s202_contig               predA=8.88e-16 gxA=2.78e-17 gwA=2.08e-17 lossE=0.0e+00 (4ms)
+  [PASS] default__reverse_contig                    predA=8.88e-16 gxA=2.78e-17 gwA=2.08e-17 lossE=0.0e+00 (3ms)
+  [PASS] default__shuffle_guard_view                predA=8.88e-16 gxA=2.78e-17 gwA=2.08e-17 lossE=0.0e+00 (4ms)
+  [PASS] default__shuffle_nhwc_view                 predA=8.88e-16 gxA=4.16e-17 gwA=2.08e-17 lossE=0.0e+00 (3ms)
+  [PASS] default__sorted_kernel_tapguard            predA=8.88e-16 gxA=2.78e-17 gwA=2.08e-17 lossE=0.0e+00 (4ms)
+  [PASS] default__shuffle_both_views                predA=8.88e-16 gxA=4.16e-17 gwA=2.08e-17 lossE=0.0e+00 (7ms)
+         headline artifact -> /workspace/patch_sr/results/artifacts/case2_heavy_overlap__headline.pt
+  [PASS] irreg_3x2_in_1x4_out__sorted_contig        predA=4.44e-16 gxA=2.78e-17 gwA=2.78e-17 lossE=4.4e-16 (14ms)
+  [PASS] irreg_3x2_in_1x4_out__shuffle_s202_contig  predA=4.44e-16 gxA=2.78e-17 gwA=2.78e-17 lossE=4.4e-16 (9ms)
+  [PASS] irreg_3x2_in_1x4_out__reverse_contig       predA=5.55e-16 gxA=2.78e-17 gwA=2.78e-17 lossE=0.0e+00 (8ms)
+  [PASS] irreg_3x2_in_1x4_out__shuffle_guard_view   predA=5.55e-16 gxA=2.78e-17 gwA=1.56e-17 lossE=4.4e-16 (10ms)
+  [PASS] irreg_3x2_in_1x4_out__shuffle_nhwc_view    predA=6.66e-16 gxA=2.78e-17 gwA=2.08e-17 lossE=2.2e-16 (14ms)
+  [PASS] irreg_3x2_in_1x4_out__sorted_kernel_tapguard predA=4.44e-16 gxA=2.78e-17 gwA=2.78e-17 lossE=4.4e-16 (8ms)
+  [PASS] irreg_3x2_in_1x4_out__shuffle_both_views   predA=6.66e-16 gxA=2.78e-17 gwA=2.08e-17 lossE=4.4e-16 (9ms)
+  [PASS] fine_2x3_in_3x2_out__sorted_contig         predA=4.44e-16 gxA=2.78e-17 gwA=2.78e-17 lossE=0.0e+00 (8ms)
+  [PASS] fine_2x3_in_3x2_out__shuffle_s202_contig   predA=4.44e-16 gxA=2.78e-17 gwA=2.08e-17 lossE=0.0e+00 (8ms)
+  [PASS] fine_2x3_in_3x2_out__reverse_contig        predA=4.44e-16 gxA=2.78e-17 gwA=2.08e-17 lossE=0.0e+00 (8ms)
+  [PASS] fine_2x3_in_3x2_out__shuffle_guard_view    predA=4.44e-16 gxA=2.78e-17 gwA=2.78e-17 lossE=0.0e+00 (8ms)
+  [PASS] fine_2x3_in_3x2_out__shuffle_nhwc_view     predA=4.44e-16 gxA=4.16e-17 gwA=2.08e-17 lossE=0.0e+00 (7ms)
+  [PASS] fine_2x3_in_3x2_out__sorted_kernel_tapguard predA=4.44e-16 gxA=2.78e-17 gwA=2.78e-17 lossE=0.0e+00 (8ms)
+  [PASS] fine_2x3_in_3x2_out__shuffle_both_views    predA=8.88e-16 gxA=4.16e-17 gwA=2.08e-17 lossE=0.0e+00 (7ms)
+
+=== case3_batch_wider：批 4 / 通道 4->6，4x2 非对称核 / 步长 2 / 填充 1 ===
+  整图参考: out=(20, 22) K=9090 loss=1.35453210343
+  [PASS] single_block                               predA=0.00e+00 gxA=4.34e-19 gwA=3.47e-18 lossE=0.0e+00 (1ms)
+  [PASS] default__sorted_contig                     predA=0.00e+00 gxA=4.34e-19 gwA=6.94e-18 lossE=0.0e+00 (9ms)
+  [PASS] default__shuffle_s303_contig               predA=0.00e+00 gxA=4.34e-19 gwA=6.94e-18 lossE=0.0e+00 (10ms)
+  [PASS] default__reverse_contig                    predA=0.00e+00 gxA=4.34e-19 gwA=6.94e-18 lossE=0.0e+00 (9ms)
+  [PASS] default__shuffle_guard_view                predA=0.00e+00 gxA=4.34e-19 gwA=6.94e-18 lossE=0.0e+00 (10ms)
+  [PASS] default__shuffle_nhwc_view                 predA=0.00e+00 gxA=1.73e-18 gwA=6.94e-18 lossE=0.0e+00 (11ms)
+  [PASS] default__sorted_kernel_tapguard            predA=0.00e+00 gxA=4.34e-19 gwA=6.94e-18 lossE=0.0e+00 (11ms)
+  [PASS] default__shuffle_both_views                predA=0.00e+00 gxA=1.73e-18 gwA=6.94e-18 lossE=0.0e+00 (10ms)
+         headline artifact -> /workspace/patch_sr/results/artifacts/case3_batch_wider__headline.pt
+  [PASS] 3x2_in_4x2_out__sorted_contig              predA=0.00e+00 gxA=4.34e-19 gwA=6.94e-18 lossE=0.0e+00 (9ms)
+  [PASS] 3x2_in_4x2_out__shuffle_s303_contig        predA=0.00e+00 gxA=4.34e-19 gwA=6.94e-18 lossE=0.0e+00 (10ms)
+  [PASS] 3x2_in_4x2_out__reverse_contig             predA=0.00e+00 gxA=4.34e-19 gwA=6.94e-18 lossE=0.0e+00 (11ms)
+  [PASS] 3x2_in_4x2_out__shuffle_guard_view         predA=0.00e+00 gxA=4.34e-19 gwA=6.94e-18 lossE=0.0e+00 (10ms)
+  [PASS] 3x2_in_4x2_out__shuffle_nhwc_view          predA=0.00e+00 gxA=1.73e-18 gwA=6.94e-18 lossE=0.0e+00 (9ms)
+  [PASS] 3x2_in_4x2_out__sorted_kernel_tapguard     predA=0.00e+00 gxA=4.34e-19 gwA=6.94e-18 lossE=0.0e+00 (12ms)
+  [PASS] 3x2_in_4x2_out__shuffle_both_views         predA=0.00e+00 gxA=1.73e-18 gwA=6.94e-18 lossE=0.0e+00 (15ms)
+  [PASS] fine_4x3_in_2x3_out__sorted_contig         predA=0.00e+00 gxA=4.34e-19 gwA=1.04e-17 lossE=0.0e+00 (32ms)
+  [PASS] fine_4x3_in_2x3_out__shuffle_s303_contig   predA=0.00e+00 gxA=4.34e-19 gwA=1.04e-17 lossE=0.0e+00 (24ms)
+  [PASS] fine_4x3_in_2x3_out__reverse_contig        predA=0.00e+00 gxA=4.34e-19 gwA=1.04e-17 lossE=0.0e+00 (34ms)
+  [PASS] fine_4x3_in_2x3_out__shuffle_guard_view    predA=0.00e+00 gxA=4.34e-19 gwA=1.04e-17 lossE=0.0e+00 (31ms)
+  [PASS] fine_4x3_in_2x3_out__shuffle_nhwc_view     predA=0.00e+00 gxA=1.73e-18 gwA=1.04e-17 lossE=0.0e+00 (24ms)
+  [PASS] fine_4x3_in_2x3_out__sorted_kernel_tapguard predA=0.00e+00 gxA=4.34e-19 gwA=1.04e-17 lossE=0.0e+00 (25ms)
+  [PASS] fine_4x3_in_2x3_out__shuffle_both_views    predA=0.00e+00 gxA=1.73e-18 gwA=1.04e-17 lossE=0.0e+00 (24ms)
+
+=== case4_stride_gaps：步长大于核导致原始散射有空洞：3x2 步长 / 2x3 核 / 填充 1x2 ===
+  整图参考: out=(9, 7) K=362 loss=1.1816410119
+  [PASS] single_block                               predA=0.00e+00 gxA=2.60e-18 gwA=3.47e-18 lossE=0.0e+00 (1ms)
+  [PASS] default__sorted_contig                     predA=0.00e+00 gxA=2.60e-18 gwA=6.94e-18 lossE=0.0e+00 (5ms)
+  [PASS] default__shuffle_s404_contig               predA=0.00e+00 gxA=2.60e-18 gwA=6.94e-18 lossE=0.0e+00 (5ms)
+  [PASS] default__reverse_contig                    predA=0.00e+00 gxA=2.60e-18 gwA=6.94e-18 lossE=0.0e+00 (5ms)
+  [PASS] default__shuffle_guard_view                predA=0.00e+00 gxA=2.60e-18 gwA=6.94e-18 lossE=0.0e+00 (5ms)
+  [PASS] default__shuffle_nhwc_view                 predA=0.00e+00 gxA=2.60e-18 gwA=6.94e-18 lossE=0.0e+00 (5ms)
+  [PASS] default__sorted_kernel_tapguard            predA=0.00e+00 gxA=2.60e-18 gwA=6.94e-18 lossE=0.0e+00 (5ms)
+  [PASS] default__shuffle_both_views                predA=0.00e+00 gxA=2.60e-18 gwA=6.94e-18 lossE=0.0e+00 (5ms)
+         headline artifact -> /workspace/patch_sr/results/artifacts/case4_stride_gaps__headline.pt
+  [PASS] single_in_2x2_out__sorted_contig           predA=0.00e+00 gxA=2.60e-18 gwA=3.47e-18 lossE=0.0e+00 (1ms)
+  [PASS] single_in_2x2_out__shuffle_s404_contig     predA=0.00e+00 gxA=2.60e-18 gwA=3.47e-18 lossE=0.0e+00 (1ms)
+  [PASS] single_in_2x2_out__reverse_contig          predA=0.00e+00 gxA=2.60e-18 gwA=3.47e-18 lossE=0.0e+00 (1ms)
+  [PASS] single_in_2x2_out__shuffle_guard_view      predA=0.00e+00 gxA=2.60e-18 gwA=3.47e-18 lossE=0.0e+00 (1ms)
+  [PASS] single_in_2x2_out__shuffle_nhwc_view       predA=0.00e+00 gxA=2.60e-18 gwA=3.47e-18 lossE=0.0e+00 (1ms)
+  [PASS] single_in_2x2_out__sorted_kernel_tapguard  predA=0.00e+00 gxA=2.60e-18 gwA=3.47e-18 lossE=0.0e+00 (1ms)
+  [PASS] single_in_2x2_out__shuffle_both_views      predA=0.00e+00 gxA=2.60e-18 gwA=3.47e-18 lossE=0.0e+00 (1ms)
+  [PASS] 2x3_in_3x2_out__sorted_contig              predA=0.00e+00 gxA=2.60e-18 gwA=6.94e-18 lossE=0.0e+00 (11ms)
+  [PASS] 2x3_in_3x2_out__shuffle_s404_contig        predA=0.00e+00 gxA=2.60e-18 gwA=6.94e-18 lossE=0.0e+00 (10ms)
+  [PASS] 2x3_in_3x2_out__reverse_contig             predA=0.00e+00 gxA=2.60e-18 gwA=6.94e-18 lossE=0.0e+00 (19ms)
+  [PASS] 2x3_in_3x2_out__shuffle_guard_view         predA=0.00e+00 gxA=2.60e-18 gwA=6.94e-18 lossE=0.0e+00 (14ms)
+  [PASS] 2x3_in_3x2_out__shuffle_nhwc_view          predA=0.00e+00 gxA=2.60e-18 gwA=6.94e-18 lossE=0.0e+00 (13ms)
+  [PASS] 2x3_in_3x2_out__sorted_kernel_tapguard     predA=0.00e+00 gxA=2.60e-18 gwA=6.94e-18 lossE=0.0e+00 (19ms)
+  [PASS] 2x3_in_3x2_out__shuffle_both_views         predA=0.00e+00 gxA=2.60e-18 gwA=6.94e-18 lossE=0.0e+00 (9ms)
+
+=== case5_sparse_label_routing：仅标注一个输出片块：验证跨端梯度路由与接缝多输入端贡献 ===
+  整图参考: out=(13, 25) K=468 loss=1.50719619078
+  [PASS] single_block                               predA=0.00e+00 gxA=1.04e-17 gwA=1.39e-17 lossE=0.0e+00 (1ms)
+  [PASS] default__sorted_contig                     predA=2.22e-16 gxA=1.04e-17 gwA=1.39e-17 lossE=4.4e-16 (3ms)
+  [PASS] default__shuffle_s505_contig               predA=2.22e-16 gxA=1.04e-17 gwA=1.39e-17 lossE=4.4e-16 (3ms)
+  [PASS] default__reverse_contig                    predA=2.22e-16 gxA=1.04e-17 gwA=1.39e-17 lossE=4.4e-16 (3ms)
+  [PASS] default__shuffle_guard_view                predA=2.22e-16 gxA=1.04e-17 gwA=1.39e-17 lossE=4.4e-16 (3ms)
+  [PASS] default__shuffle_nhwc_view                 predA=8.88e-16 gxA=1.73e-17 gwA=1.39e-17 lossE=4.4e-16 (3ms)
+  [PASS] default__sorted_kernel_tapguard            predA=2.22e-16 gxA=1.04e-17 gwA=1.39e-17 lossE=4.4e-16 (4ms)
+  [PASS] default__shuffle_both_views                predA=8.88e-16 gxA=1.73e-17 gwA=1.39e-17 lossE=4.4e-16 (7ms)
+         headline artifact -> /workspace/patch_sr/results/artifacts/case5_sparse_label_routing__headline.pt
+  [PASS] fine_3x3_in_2x3_out__sorted_contig         predA=4.44e-16 gxA=1.04e-17 gwA=2.78e-17 lossE=4.4e-16 (10ms)
+  [PASS] fine_3x3_in_2x3_out__shuffle_s505_contig   predA=4.44e-16 gxA=1.04e-17 gwA=2.78e-17 lossE=4.4e-16 (11ms)
+  [PASS] fine_3x3_in_2x3_out__reverse_contig        predA=4.44e-16 gxA=1.04e-17 gwA=2.78e-17 lossE=4.4e-16 (8ms)
+  [PASS] fine_3x3_in_2x3_out__shuffle_guard_view    predA=4.44e-16 gxA=1.04e-17 gwA=2.78e-17 lossE=4.4e-16 (8ms)
+  [PASS] fine_3x3_in_2x3_out__shuffle_nhwc_view     predA=4.44e-16 gxA=1.73e-17 gwA=2.78e-17 lossE=4.4e-16 (8ms)
+  [PASS] fine_3x3_in_2x3_out__sorted_kernel_tapguard predA=4.44e-16 gxA=1.04e-17 gwA=2.78e-17 lossE=4.4e-16 (8ms)
+  [PASS] fine_3x3_in_2x3_out__shuffle_both_views    predA=4.44e-16 gxA=1.73e-17 gwA=2.78e-17 lossE=4.4e-16 (8ms)
+
+[verify] 103/103 变体通过；耗时 1.167s
+[verify] 报告: /workspace/patch_sr/results/report.md
+[verify] JSON: /workspace/patch_sr/results/report.json

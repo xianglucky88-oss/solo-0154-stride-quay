@@ -1,0 +1,6 @@
+# 分片转置卷积对照验证依赖（Python 3.11, Linux CPU）
+# 推荐用 patch_sr/setup_env.sh 安装 CPU 版 torch 轮子（aarch64/x86_64 自动选择镜像）。
+# 若直接从 PyPI 安装，Linux 默认轮子可能附带 CUDA 运行时依赖；CPU 场景建议：
+#   pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+numpy>=1.24
