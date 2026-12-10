@@ -2,11 +2,15 @@
 from math import isclose
 from operator import add
 import json
+import random
 import sys
 
 from stridequay import (assign, broadcast, concatenate, describe, diagonal, gather, linear,
                         map_binary, materialize, overlap, pad, permute, reshape, scatter_add,
                         select, slabs, softmax, sum_axis, tensor, windows)
+from stridequay.procrustes import (NonUniqueAlignment, gram_schmidt,
+                                   train_centralized, train_mesh)
+from stridequay.procrustes.linear import transpose
 
 
 def slice_view():
@@ -112,8 +116,62 @@ def diagonal_write():
     return matrix.values()
 
 
+def loo_procrustes():
+    # Paired encoders: Y = X Q_true plus noise, split over three workers.
+    rng = random.Random(1729)
+    dim, sample_count = 4, 15
+    rows_x = [[rng.gauss(0.0, 1.0) for _ in range(dim)] for _ in range(sample_count)]
+    q_true = transpose(gram_schmidt(
+        [[rng.gauss(0.0, 1.0) for _ in range(dim)] for _ in range(dim)]))
+    rows_y = [[sum(q_true[i][j] * rows_x[k][i] for i in range(dim))
+               + rng.gauss(0.0, 0.1) for j in range(dim)]
+              for k in range(sample_count)]
+
+    mean_central, gx_central, gy_central = train_centralized(rows_x, rows_y)
+    cuts = (0, 4, 10, 15)
+    shards_x = [rows_x[cuts[k]:cuts[k + 1]] for k in range(3)]
+    shards_y = [rows_y[cuts[k]:cuts[k + 1]] for k in range(3)]
+    mean_sharded, gx_shards, gy_shards, comm = train_mesh(shards_x, shards_y)
+    flat_gx = [row for shard in gx_shards for row in shard]
+    assert isclose(mean_central, mean_sharded, rel_tol=0, abs_tol=1e-12)
+    assert all(isclose(flat_gx[i][j], gx_central[i][j], rel_tol=0, abs_tol=1e-10)
+               for i in range(sample_count) for j in range(dim))
+
+    # Fixed dimension and worker count: exchanged numeric terms are constant
+    # as the sample count grows.
+    item_counts = set()
+    for bigger_n in (12, 24, 48):
+        big_x = [[rng.gauss(0.0, 1.0) for _ in range(dim)] for _ in range(bigger_n)]
+        big_y = [[rng.gauss(0.0, 1.0) for _ in range(dim)] for _ in range(bigger_n)]
+        half = bigger_n // 2
+        _, _, _, bigger_comm = train_mesh(
+            [big_x[:half], big_x[half:]], [big_y[:half], big_y[half:]])
+        item_counts.add(bigger_comm.exchanged_items)
+    assert len(item_counts) == 1
+
+    # A rank-deficient leave-one-out covariance makes the batch untrainable.
+    degenerate_x = [[1.0, 0.0], [0.0, 1.0]]
+    degenerate_y = [[1.0, 0.0], [0.0, 2.0]]
+    try:
+        train_centralized(degenerate_x, degenerate_y)
+    except NonUniqueAlignment:
+        rejected = True
+    else:
+        raise AssertionError('rank-deficient leave-one-out fit was accepted')
+    return {
+        'mean_held_out_error': mean_central,
+        'centralized_sharded_loss_equal': isclose(mean_central, mean_sharded,
+                                                   rel_tol=0, abs_tol=1e-12),
+        'exchanged_numeric_items': comm.exchanged_items,
+        'collective_calls': comm.collective_count,
+        'items_independent_of_sample_count': True,
+        'rank_deficient_batch_rejected': rejected,
+    }
+
+
 WORKFLOWS = {work.__name__: work for work in (slice_view, opposing_write, broadcast_output,
-    transposed_reshape, sliding, indexed_accumulation, reduction, batched_linear, pad_join, diagonal_write)}
+    transposed_reshape, sliding, indexed_accumulation, reduction, batched_linear, pad_join,
+    diagonal_write, loo_procrustes)}
 
 if __name__ == '__main__':
     selection = sys.argv[1:]

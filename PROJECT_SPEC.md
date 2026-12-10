@@ -99,3 +99,34 @@
 ## 验证边界
 
 编译检查和十条生产工作流基于公开 API。工作流内的有限输入和断言用于本地复现。
+
+## 分片留一正交 Procrustes（`stridequay/procrustes/`）
+
+两套编码器为同一批样本各生成一组 `d` 维向量。样本 `i` 的留出误差为 `e_i = ‖x_i − Q₋ᵢ y_i‖²`，其中 `Q₋ᵢ` 是仅由其余 `n−1` 个样本拟合的正交变换，目标是最小化这些样本的距离平方和。交付 `mean_i e_i` 及其对每个 `x_i`、`y_i` 的梯度。
+
+### 数学约定
+
+- 交叉协方差 `K = Σ_k x_k y_kᵀ`，留一矩阵 `K₋ᵢ = K − x_i y_iᵀ`，`M₋ᵢ = K₋ᵢ/(n−1) = U diag(s) Vᵀ`，拟合 `Q₋ᵢ = U Vᵀ`。
+- 唯一性：`K₋ᵢ` 满秩当且仅当拟合唯一。任一样本不满秩即整批不可训练。满秩时极因子在重复奇异值处仍可微，分母恒为 `s_p+s_q > 0`。
+- 极因子切空间 `dQ = U Ω̃ Vᵀ`，其中 `Ω̃_pq = (C̃_pq − C̃_qp)/(s_p+s_q)`、`C̃ = Uᵀ dM V`。
+- 单拟合敏感度 `G_i = ∂e_i/∂K₋ᵢ = −2/(n−1) U Ω̃ Vᵀ`，其中 `Ω̃` 取 `a=Uᵀx_i`、`b=Vᵀy_i` 的 `a_p b_q − a_q b_p`。
+- 样本 `j` 的梯度：K 通道（全局 `G_K=ΣG_i` 减去自身降阶项）加留出对的直接项；`gx_j` 直接项 `2(x_j−Q_jy_j)`，`gy_j` 直接项 `2(y_j−Q_jᵀx_j)`，整体乘 `1/n`。
+
+### 通信与分片
+
+公开入口为 `train_mesh`、`train_centralized`、`Communicator`、`NonUniqueAlignment`、`jacobi_svd`、`gram_schmidt`。每个工作端只向集合通信提交本地汇总量，绝不提交原始向量：
+
+1. `K`（`d²` 项）、`Σ‖x‖²`、`Σ‖y‖²` 三次 sum-all-reduce；
+2. 唯一性标志、`G_K`（`d²` 项）、本地二次型标量和三次 sum-all-reduce。
+
+合计 `2d²+4` 个数值项，与样本数和分片划分无关（仅随 `d` 变化）。归约全为求和，故分片结果等于集中训练，且排列不变。`Communicator` 用线程屏障在单进程内模拟，`exchanged_items` 记录交换项数。
+
+### 源码职责
+
+- `procrustes/linear.py`：稠密矩阵小工具、Gram-Schmidt、单侧 Jacobi SVD（含 U/V 行列式对齐，保证 `Q=UVᵀ` 自洽）。
+- `procrustes/comm.py`：`Communicator` 线程安全集合通信、`NonUniqueAlignment`。
+- `procrustes/loo.py`：留一拟合、唯一性判定、敏感度与端到端梯度、`train_mesh`/`train_centralized`。
+
+### 验证边界
+
+`tests/test_procrustes.py` 覆盖 SVD 重建与正交性、d=2..5 的有限差分梯度对拍（两边向量）、分片与集中结果一致、排列不变、通信项不随样本数增长、空分片、重复奇异值可训练，以及秩亏损与 d=1 的拒绝。维度小于二显式报错。
