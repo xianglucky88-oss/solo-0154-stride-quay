@@ -96,6 +96,19 @@
 - `stridequay/windows.py`。实现 windows。
 - `stridequay/writes.py`。实现 write_values。
 
+## 批相干度分片训练（coherence 子包）
+
+新增 `stridequay/coherence/`，把单视图滑窗扩展为全批、跨片、跨通道缺采的 Welch 幅平方相干度训练口径，分片训练与整段校验共用同一内核。
+
+- `stridequay/coherence/spec.py`。`CoherenceConfig`、`TargetPoint`、`RecordSpec`、`Fragment`；频点网格解析与三种批次等权模式（`window_equal` 默认、`record_equal`、`per_record_mse`）。
+- `stridequay/coherence/sources.py`。`SampleSource` 协议、`WholeRecordSource`（整段参考）、`FragmentSource`（按片段覆盖与 `Tensor.at` 逻辑坐标只读路由）、`ReadAuditor`。
+- `stridequay/coherence/engine.py`。共享 Welch 内核：窗完整性计划（规范序）、保留直流/不去趋势 DFT、单边 PSD 与相干度、双路功率下限门控、批次 MSE、精确伴随梯度到 `(记录, 通道, 采样位置)` 的散射。
+- `stridequay/coherence/reference.py`。`run_whole_reference` 公开整段校验入口。
+- `stridequay/coherence/sharded.py`。`run_sharded_batch` 与按端/片段回填的坐标梯度交付。
+- `stridequay/coherence/diagnose.py`。`diagnose_against_reference` 三级诊断（窗纳入 → 频点结果 → 梯度归属）与 `assert_invariance` 阈值校验。
+
+边界与不变量：候选窗只来自每条记录给定的窗格原点；两路在原记录内全部样本可读才有效；跨片窗按原位置逐点只读拼装；不跨记录凑窗；引擎层不调用 `concatenate`/`materialize`/`Tensor.values()`，不复制片段或重建整段双路记录（由 `verify_coherence.py` 的读取审计与源码策略扫描验证）。无有效目标频点或无有效窗时损失与梯度全零；未参与任何有效窗的采样梯度严格为 `0.0`。验收脚本 `verify_coherence.py` 以独立暴力 Welch、全样本中心差分、分片/到达顺序/视图不变量（损失 1e-8、梯度 1e-6）和三类错误基线的分级诊断产出 `artifacts/` 证据。
+
 ## 验证边界
 
-编译检查和十条生产工作流基于公开 API。工作流内的有限输入和断言用于本地复现。
+编译检查和十条生产工作流基于公开 API。工作流内的有限输入和断言用于本地复现。`verify_coherence.py` 与 `tests/test_coherence.py` 覆盖批相干度子包的数值一致性、梯度正确性与分片不变量。

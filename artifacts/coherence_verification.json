@@ -1,0 +1,1050 @@
+{
+  "baseline_workflows": [
+    "batched_linear",
+    "broadcast_output",
+    "diagonal_write",
+    "indexed_accumulation",
+    "opposing_write",
+    "pad_join",
+    "reduction",
+    "slice_view",
+    "sliding",
+    "transposed_reshape"
+  ],
+  "independent_reference": {
+    "loss": 0.047664761648677785,
+    "loss_abs_error": 0.0,
+    "coherence_max_abs": 0.0,
+    "coherence": [
+      0.015944692396842777,
+      0.9803134941888412,
+      0.712946587002702,
+      0.9827090626540314,
+      0.013202124600719293,
+      0.06418800993347179
+    ],
+    "mask": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "valid_bins": [
+      8,
+      12,
+      16,
+      24
+    ]
+  },
+  "invariance": {
+    "shard_tiles_contiguous": {
+      "loss_abs_error": 0.0,
+      "loss_rel_error": 0.0,
+      "loss_ok": true,
+      "grad_max_abs": 0.0,
+      "grad_max_rel": 0.0,
+      "grad_mismatches": 0,
+      "grad_coordinates": 1512,
+      "grad_ok": true,
+      "window_keys_equal": true,
+      "mask_equal": true,
+      "coherence_max_abs": 0.0
+    },
+    "arrival_shuffled": {
+      "loss_abs_error": 0.0,
+      "loss_rel_error": 0.0,
+      "loss_ok": true,
+      "grad_max_abs": 0.0,
+      "grad_max_rel": 0.0,
+      "grad_mismatches": 0,
+      "grad_coordinates": 1512,
+      "grad_ok": true,
+      "window_keys_equal": true,
+      "mask_equal": true,
+      "coherence_max_abs": 0.0
+    },
+    "mixed_tensor_views": {
+      "loss_abs_error": 0.0,
+      "loss_rel_error": 0.0,
+      "loss_ok": true,
+      "grad_max_abs": 0.0,
+      "grad_max_rel": 0.0,
+      "grad_mismatches": 0,
+      "grad_coordinates": 1512,
+      "grad_ok": true,
+      "window_keys_equal": true,
+      "mask_equal": true,
+      "coherence_max_abs": 0.0
+    },
+    "fixed_cuts_strided": {
+      "loss_abs_error": 0.0,
+      "loss_rel_error": 0.0,
+      "loss_ok": true,
+      "grad_max_abs": 0.0,
+      "grad_max_rel": 0.0,
+      "grad_mismatches": 0,
+      "grad_coordinates": 1512,
+      "grad_ok": true,
+      "window_keys_equal": true,
+      "mask_equal": true,
+      "coherence_max_abs": 0.0
+    },
+    "r3_vs_r1": {
+      "loss_abs_error": 0.0,
+      "loss_rel_error": 0.0,
+      "loss_ok": true,
+      "grad_max_abs": 0.0,
+      "grad_max_rel": 0.0,
+      "grad_mismatches": 0,
+      "grad_coordinates": 1512,
+      "grad_ok": true,
+      "window_keys_equal": true,
+      "mask_equal": true,
+      "coherence_max_abs": 0.0
+    }
+  },
+  "read_audit": {
+    "total_reads": 4736,
+    "expected_reads": 4736,
+    "value_mismatches": 0,
+    "fragments_touched": 27
+  },
+  "zero_participation": {
+    "outside_positions": 40,
+    "violations": 0
+  },
+  "gap": {
+    "invariance": {
+      "loss_abs_error": 0.0,
+      "loss_rel_error": 0.0,
+      "loss_ok": true,
+      "grad_max_abs": 0.0,
+      "grad_max_rel": 0.0,
+      "grad_mismatches": 0,
+      "grad_coordinates": 1512,
+      "grad_ok": true,
+      "window_keys_equal": true,
+      "mask_equal": true,
+      "coherence_max_abs": 0.0
+    },
+    "invalid": [
+      [
+        "rec01",
+        48
+      ],
+      [
+        "rec01",
+        64
+      ],
+      [
+        "rec01",
+        80
+      ],
+      [
+        "rec01",
+        96
+      ],
+      [
+        "rec01",
+        112
+      ],
+      [
+        "rec01",
+        128
+      ]
+    ],
+    "cross_seam_included": true,
+    "seam_fragment_count": 3
+  },
+  "gradcheck": {
+    "checked_coordinates": 192,
+    "max_abs_error_default": 8.74899458436218e-12,
+    "max_abs_error_alt_modes": 3.2492411539131183e-12,
+    "eps": 1e-05
+  },
+  "weighting_invariance": {
+    "record_equal": {
+      "loss_abs_error": 0.0,
+      "loss_rel_error": 0.0,
+      "loss_ok": true,
+      "grad_max_abs": 0.0,
+      "grad_max_rel": 0.0,
+      "grad_mismatches": 0,
+      "grad_coordinates": 1512,
+      "grad_ok": true,
+      "window_keys_equal": true,
+      "mask_equal": true,
+      "coherence_max_abs": 0.0
+    },
+    "per_record_mse": {
+      "loss_abs_error": 0.0,
+      "loss_rel_error": 0.0,
+      "loss_ok": true,
+      "grad_max_abs": 0.0,
+      "grad_max_rel": 0.0,
+      "grad_mismatches": 0,
+      "grad_coordinates": 1512,
+      "grad_ok": true,
+      "window_keys_equal": true,
+      "mask_equal": true,
+      "coherence_max_abs": 0.0
+    }
+  },
+  "diagnosis": {
+    "A_window_inclusion": {
+      "first_failing_stage": "window_inclusion",
+      "matched": false,
+      "loss_reference": 0.047664761648677785,
+      "loss_candidate": 0.04602727527804226,
+      "loss_abs_error": 0.0016374863706355228,
+      "loss_rel_error": 0.034354233903547624,
+      "window_stage": {
+        "stage": "window_inclusion",
+        "passed": false,
+        "message": "window sets differ: 11 missing, 0 extra (ref=37, cand=26)",
+        "detail": {
+          "reference_windows": 37,
+          "candidate_windows": 26,
+          "missing_keys": [
+            [
+              "rec01",
+              80
+            ],
+            [
+              "rec01",
+              96
+            ],
+            [
+              "rec01",
+              112
+            ],
+            [
+              "rec02",
+              80
+            ],
+            [
+              "rec02",
+              96
+            ],
+            [
+              "rec02",
+              112
+            ],
+            [
+              "rec02",
+              208
+            ],
+            [
+              "rec02",
+              224
+            ],
+            [
+              "rec03",
+              80
+            ],
+            [
+              "rec03",
+              96
+            ],
+            [
+              "rec03",
+              112
+            ]
+          ],
+          "extra_keys": [],
+          "order_changed": false,
+          "reference_invalid": 0,
+          "candidate_invalid": 0
+        }
+      },
+      "frequency_stage": {
+        "stage": "frequency_results",
+        "passed": true,
+        "message": "skipped: window set already differs",
+        "detail": {
+          "skipped": true
+        }
+      },
+      "gradient_stage": {
+        "stage": "gradient_attribution",
+        "passed": true,
+        "message": "skipped: earlier stage failed",
+        "detail": {
+          "skipped": true
+        }
+      },
+      "gradient_diff": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "coordinates_compared": 0,
+        "mismatches": 0,
+        "spurious_nonzero": 0,
+        "lost_nonzero": 0,
+        "worst_coordinate": null
+      },
+      "recommendation": "差异首先出在窗是否纳入：以每条记录给定的窗格原点为唯一候选计划，按 (记录, 通道, 原采样位置) 经片段覆盖索引只读解析窗口；跨片段接缝的窗要拼齐各段只读样本，两路在原记录内都完整才纳入，缺采窗口剔除，且窗绝不跨记录凑。修正点在分片规划/覆盖路由层；此时谱口径与梯度公式无需改动，调学习率或改 PSD 归一都不能消除损失差。"
+    },
+    "B_frequency_detrend": {
+      "first_failing_stage": "frequency_results",
+      "matched": false,
+      "loss_reference": 0.047664761648677785,
+      "loss_candidate": 0.047677460096731586,
+      "loss_abs_error": 1.2698448053800881e-05,
+      "loss_rel_error": 0.0002663406991068174,
+      "window_stage": {
+        "stage": "window_inclusion",
+        "passed": true,
+        "message": "identical canonical window set (37 windows)",
+        "detail": {
+          "reference_windows": 37,
+          "candidate_windows": 37,
+          "missing_keys": [],
+          "extra_keys": [],
+          "order_changed": false,
+          "reference_invalid": 0,
+          "candidate_invalid": 0
+        }
+      },
+      "frequency_stage": {
+        "stage": "frequency_results",
+        "passed": false,
+        "message": "max |dC|=3.133e-04 at bin 4; PSD drift (1.966e-06/2.921e-06)",
+        "detail": {
+          "max_coherence_abs_error": 0.0003133479552847006,
+          "worst_bin": 4,
+          "max_psd0_abs_error": 1.966264096379261e-06,
+          "max_psd1_abs_error": 2.920988991707979e-06,
+          "mask_equal": true,
+          "reference_valid_bins": [
+            8,
+            12,
+            16,
+            24
+          ],
+          "candidate_valid_bins": [
+            8,
+            12,
+            16,
+            24
+          ],
+          "reference_coherence": [
+            0.015944692396842777,
+            0.9803134941888412,
+            0.712946587002702,
+            0.9827090626540314,
+            0.013202124600719293,
+            0.06418800993347179
+          ],
+          "candidate_coherence": [
+            0.016258040352127478,
+            0.9803179725598543,
+            0.7131021796737265,
+            0.9827146585705644,
+            0.01320640125315971,
+            0.06418800993347185
+          ],
+          "reference_mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "candidate_mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false
+          ]
+        }
+      },
+      "gradient_stage": {
+        "stage": "gradient_attribution",
+        "passed": true,
+        "message": "skipped: frequency results already differ",
+        "detail": {
+          "skipped": true
+        }
+      },
+      "gradient_diff": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "coordinates_compared": 0,
+        "mismatches": 0,
+        "spurious_nonzero": 0,
+        "lost_nonzero": 0,
+        "worst_coordinate": null
+      },
+      "recommendation": "窗集合已一致，差异首先出在频点结果：核对 Welch 口径——保留直流、不去趋势；窗权重能量按 fs*sum(w^2) 归一；单边 PSD 在 DC/Nyquist 因子为 1、其余频点因子为 2；先对窗口周期图等权平均再计算 |Sxy|^2/(Sxx*Syy)；功率下限作用于单边 PSD 且两路严格高于下限才交付。修正点在谱计算/门控；若只对齐损失标量而不逐频点比对，会掩盖门控频点集合的差异。"
+    },
+    "B_frequency_two_sided_floor": {
+      "first_failing_stage": "frequency_results",
+      "matched": false,
+      "loss_reference": 0.047664761648677785,
+      "loss_candidate": 0.025742079240413912,
+      "loss_abs_error": 0.021922682408263873,
+      "loss_rel_error": 0.4599347956431459,
+      "window_stage": {
+        "stage": "window_inclusion",
+        "passed": true,
+        "message": "identical canonical window set (37 windows)",
+        "detail": {
+          "reference_windows": 37,
+          "candidate_windows": 37,
+          "missing_keys": [],
+          "extra_keys": [],
+          "order_changed": false,
+          "reference_invalid": 0,
+          "candidate_invalid": 0
+        }
+      },
+      "frequency_stage": {
+        "stage": "frequency_results",
+        "passed": false,
+        "message": "floor mask differs ref=[8, 12, 16, 24] cand=[8, 12, 16]",
+        "detail": {
+          "max_coherence_abs_error": 0.0,
+          "worst_bin": null,
+          "max_psd0_abs_error": 0.0,
+          "max_psd1_abs_error": 0.0,
+          "mask_equal": false,
+          "reference_valid_bins": [
+            8,
+            12,
+            16,
+            24
+          ],
+          "candidate_valid_bins": [
+            8,
+            12,
+            16
+          ],
+          "reference_coherence": [
+            0.015944692396842777,
+            0.9803134941888412,
+            0.712946587002702,
+            0.9827090626540314,
+            0.013202124600719293,
+            0.06418800993347179
+          ],
+          "candidate_coherence": [
+            0.015944692396842777,
+            0.9803134941888412,
+            0.712946587002702,
+            0.9827090626540314,
+            0.013202124600719293,
+            0.06418800993347179
+          ],
+          "reference_mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "candidate_mask": [
+            false,
+            true,
+            true,
+            true,
+            false,
+            false
+          ]
+        }
+      },
+      "gradient_stage": {
+        "stage": "gradient_attribution",
+        "passed": true,
+        "message": "skipped: frequency results already differ",
+        "detail": {
+          "skipped": true
+        }
+      },
+      "gradient_diff": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "coordinates_compared": 0,
+        "mismatches": 0,
+        "spurious_nonzero": 0,
+        "lost_nonzero": 0,
+        "worst_coordinate": null
+      },
+      "recommendation": "窗集合已一致，差异首先出在频点结果：核对 Welch 口径——保留直流、不去趋势；窗权重能量按 fs*sum(w^2) 归一；单边 PSD 在 DC/Nyquist 因子为 1、其余频点因子为 2；先对窗口周期图等权平均再计算 |Sxy|^2/(Sxx*Syy)；功率下限作用于单边 PSD 且两路严格高于下限才交付。修正点在谱计算/门控；若只对齐损失标量而不逐频点比对，会掩盖门控频点集合的差异。"
+    },
+    "C_gradient_attribution": {
+      "first_failing_stage": "gradient_attribution",
+      "matched": false,
+      "loss_reference": 0.047664761648677785,
+      "loss_candidate": 0.047664761648677785,
+      "loss_abs_error": 0.0,
+      "loss_rel_error": 0.0,
+      "window_stage": {
+        "stage": "window_inclusion",
+        "passed": true,
+        "message": "identical canonical window set (37 windows)",
+        "detail": {
+          "reference_windows": 37,
+          "candidate_windows": 37,
+          "missing_keys": [],
+          "extra_keys": [],
+          "order_changed": false,
+          "reference_invalid": 0,
+          "candidate_invalid": 0
+        }
+      },
+      "frequency_stage": {
+        "stage": "frequency_results",
+        "passed": true,
+        "message": "coherence/PSD/mask agree at 6 targets (max |dC|=0.00e+00)",
+        "detail": {
+          "max_coherence_abs_error": 0.0,
+          "worst_bin": null,
+          "max_psd0_abs_error": 0.0,
+          "max_psd1_abs_error": 0.0,
+          "mask_equal": true,
+          "reference_valid_bins": [
+            8,
+            12,
+            16,
+            24
+          ],
+          "candidate_valid_bins": [
+            8,
+            12,
+            16,
+            24
+          ],
+          "reference_coherence": [
+            0.015944692396842777,
+            0.9803134941888412,
+            0.712946587002702,
+            0.9827090626540314,
+            0.013202124600719293,
+            0.06418800993347179
+          ],
+          "candidate_coherence": [
+            0.015944692396842777,
+            0.9803134941888412,
+            0.712946587002702,
+            0.9827090626540314,
+            0.013202124600719293,
+            0.06418800993347179
+          ],
+          "reference_mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "candidate_mask": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false
+          ]
+        }
+      },
+      "gradient_stage": {
+        "stage": "gradient_attribution",
+        "passed": false,
+        "message": "1437 coordinates exceed tol (max_abs=4.754e-03, max_rel=1.968e+00); spurious zeros/nonzeros=6/1041",
+        "detail": {
+          "max_abs": 0.0047537720282869655,
+          "max_rel": 1.967887438683358,
+          "coordinates_compared": 1512,
+          "mismatches": 1437,
+          "spurious_nonzero": 6,
+          "lost_nonzero": 1041,
+          "worst_coordinate": [
+            "rec02",
+            1,
+            14,
+            0
+          ]
+        }
+      },
+      "gradient_diff": {
+        "max_abs": 0.0047537720282869655,
+        "max_rel": 1.967887438683358,
+        "coordinates_compared": 1512,
+        "mismatches": 1437,
+        "spurious_nonzero": 6,
+        "lost_nonzero": 1041,
+        "worst_coordinate": [
+          "rec02",
+          1,
+          14,
+          0
+        ]
+      },
+      "recommendation": "前向损失与频点结果已一致，差异首先出在梯度的采样归属：梯度必须按 (记录, 通道, 原采样位置) 散射，片段局部下标要加 fragment.offset，重叠窗对同一位置的贡献要累加，未被任何有效窗覆盖的位置严格为零，并按端/片段回填对齐的局部梯度。此阶段错误时校验损失可能完全相同，训练却在错误的采样上更新，因此必须用坐标级梯度比对和零梯度检查才能发现。"
+    }
+  },
+  "experiment": {
+    "seed": 20261210,
+    "fs": 1000.0,
+    "window_length": 64,
+    "stride": 16,
+    "target_bins": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "target_coherence": [
+      0.92,
+      0.78,
+      0.55,
+      0.88,
+      0.35,
+      0.66
+    ],
+    "power_floor": 0.00014784554751666392,
+    "record_lengths": [
+      256,
+      300,
+      200
+    ],
+    "weakest_min_psd": [
+      6.096369787271335e-05,
+      0.00011730913895511527,
+      0.00017838195607821253,
+      0.004248225205042285,
+      0.012005018206143279,
+      0.02002408688108563
+    ],
+    "reference_loss": 0.047664761648677785,
+    "reference_coherence": [
+      0.015944692396842777,
+      0.9803134941888412,
+      0.712946587002702,
+      0.9827090626540314,
+      0.013202124600719293,
+      0.06418800993347179
+    ],
+    "reference_psd0": [
+      0.00015460046835297448,
+      0.021573191398936483,
+      0.005974278892592543,
+      0.012005018206143279,
+      0.0031199314240981605,
+      6.096369787271335e-05
+    ],
+    "reference_psd1": [
+      0.00011730913895511527,
+      0.02002408688108563,
+      0.004248225205042285,
+      0.01235267981872735,
+      0.00017838195607821253,
+      0.003565113957522345
+    ],
+    "valid_bins": [
+      8,
+      12,
+      16,
+      24
+    ],
+    "valid_mask": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "total_valid_windows": 37
+  },
+  "tolerances": {
+    "loss": 1e-08,
+    "gradient": 1e-06
+  },
+  "checks": [
+    {
+      "name": "baseline_ten_workflows",
+      "ok": true,
+      "detail": {
+        "workflows": [
+          "batched_linear",
+          "broadcast_output",
+          "diagonal_write",
+          "indexed_accumulation",
+          "opposing_write",
+          "pad_join",
+          "reduction",
+          "slice_view",
+          "sliding",
+          "transposed_reshape"
+        ]
+      }
+    },
+    {
+      "name": "independent_reference_math",
+      "ok": true,
+      "detail": {
+        "coherence_max_abs": 0.0,
+        "loss_abs": 0.0,
+        "independent_loss": 0.047664761648677785,
+        "library_loss": 0.047664761648677785,
+        "independent_C": [
+          0.015944692396842777,
+          0.9803134941888412,
+          0.712946587002702,
+          0.9827090626540314,
+          0.013202124600719293,
+          0.06418800993347179
+        ],
+        "library_C": [
+          0.015944692396842777,
+          0.9803134941888412,
+          0.712946587002702,
+          0.9827090626540314,
+          0.013202124600719293,
+          0.06418800993347179
+        ],
+        "mask": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "name": "invariance_shard_tiles",
+      "ok": true,
+      "detail": {
+        "loss_abs_error": 0.0,
+        "loss_rel_error": 0.0,
+        "loss_ok": true,
+        "grad_max_abs": 0.0,
+        "grad_max_rel": 0.0,
+        "grad_mismatches": 0,
+        "grad_coordinates": 1512,
+        "grad_ok": true,
+        "window_keys_equal": true,
+        "mask_equal": true,
+        "coherence_max_abs": 0.0
+      }
+    },
+    {
+      "name": "invariance_arrival_order",
+      "ok": true,
+      "detail": {
+        "loss_abs_error": 0.0,
+        "loss_rel_error": 0.0,
+        "loss_ok": true,
+        "grad_max_abs": 0.0,
+        "grad_max_rel": 0.0,
+        "grad_mismatches": 0,
+        "grad_coordinates": 1512,
+        "grad_ok": true,
+        "window_keys_equal": true,
+        "mask_equal": true,
+        "coherence_max_abs": 0.0
+      }
+    },
+    {
+      "name": "invariance_readable_views",
+      "ok": true,
+      "detail": {
+        "loss_abs_error": 0.0,
+        "loss_rel_error": 0.0,
+        "loss_ok": true,
+        "grad_max_abs": 0.0,
+        "grad_max_rel": 0.0,
+        "grad_mismatches": 0,
+        "grad_coordinates": 1512,
+        "grad_ok": true,
+        "window_keys_equal": true,
+        "mask_equal": true,
+        "coherence_max_abs": 0.0
+      }
+    },
+    {
+      "name": "invariance_fixed_cuts",
+      "ok": true,
+      "detail": {
+        "loss_abs_error": 0.0,
+        "loss_rel_error": 0.0,
+        "loss_ok": true,
+        "grad_max_abs": 0.0,
+        "grad_max_rel": 0.0,
+        "grad_mismatches": 0,
+        "grad_coordinates": 1512,
+        "grad_ok": true,
+        "window_keys_equal": true,
+        "mask_equal": true,
+        "coherence_max_abs": 0.0
+      }
+    },
+    {
+      "name": "invariance_cross_variant",
+      "ok": true,
+      "detail": {
+        "loss_abs_error": 0.0,
+        "loss_rel_error": 0.0,
+        "loss_ok": true,
+        "grad_max_abs": 0.0,
+        "grad_max_rel": 0.0,
+        "grad_mismatches": 0,
+        "grad_coordinates": 1512,
+        "grad_ok": true,
+        "window_keys_equal": true,
+        "mask_equal": true,
+        "coherence_max_abs": 0.0
+      }
+    },
+    {
+      "name": "fragments_not_mutated",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "read_audit_only_window_positions",
+      "ok": true,
+      "detail": {
+        "total_reads": 4736,
+        "expected_reads": 4736,
+        "value_mismatches": 0,
+        "fragments_touched": 27
+      }
+    },
+    {
+      "name": "end_gradient_delivery_coordinates",
+      "ok": true,
+      "detail": {
+        "fragments": 27
+      }
+    },
+    {
+      "name": "unused_sample_gradients_exactly_zero",
+      "ok": true,
+      "detail": {
+        "outside_positions": 40,
+        "violations": 0,
+        "first_violations": []
+      }
+    },
+    {
+      "name": "no_valid_frequency_zero_loss_and_grad",
+      "ok": true,
+      "detail": {
+        "ref_loss": 0.0,
+        "shard_loss": 0.0,
+        "all_dense_grad_zero": true,
+        "all_end_delivery_zero": true
+      }
+    },
+    {
+      "name": "no_complete_window_zero_output",
+      "ok": true,
+      "detail": {
+        "valid_windows": 0,
+        "invalid": 37
+      }
+    },
+    {
+      "name": "gap_cross_seam_invariance",
+      "ok": true,
+      "detail": {
+        "loss_abs_error": 0.0,
+        "loss_rel_error": 0.0,
+        "loss_ok": true,
+        "grad_max_abs": 0.0,
+        "grad_max_rel": 0.0,
+        "grad_mismatches": 0,
+        "grad_coordinates": 1512,
+        "grad_ok": true,
+        "window_keys_equal": true,
+        "mask_equal": true,
+        "coherence_max_abs": 0.0
+      }
+    },
+    {
+      "name": "gap_window_inclusion_rules",
+      "ok": true,
+      "detail": {
+        "expected_invalid": [
+          [
+            "rec01",
+            48
+          ],
+          [
+            "rec01",
+            64
+          ],
+          [
+            "rec01",
+            80
+          ],
+          [
+            "rec01",
+            96
+          ],
+          [
+            "rec01",
+            112
+          ],
+          [
+            "rec01",
+            128
+          ]
+        ],
+        "actual_invalid": [
+          [
+            "rec01",
+            48
+          ],
+          [
+            "rec01",
+            64
+          ],
+          [
+            "rec01",
+            80
+          ],
+          [
+            "rec01",
+            96
+          ],
+          [
+            "rec01",
+            112
+          ],
+          [
+            "rec01",
+            128
+          ]
+        ],
+        "cross_seam_window_included": true,
+        "seam_window_fragments": [
+          "gap-rec01-c1-140-150",
+          "gap-rec01-c1-150-185",
+          "gap-rec01-c1-185-224"
+        ],
+        "gap_total_reads": 3968,
+        "gap_expected_reads": 3968
+      }
+    },
+    {
+      "name": "gradient_finite_difference_all_samples",
+      "ok": true,
+      "detail": {
+        "checked_coordinates": 192,
+        "max_abs_error_default": 8.74899458436218e-12,
+        "max_abs_error_alt_modes": 3.2492411539131183e-12,
+        "eps": 1e-05
+      }
+    },
+    {
+      "name": "invariance_weighting_record_equal",
+      "ok": true,
+      "detail": {
+        "loss_abs_error": 0.0,
+        "loss_rel_error": 0.0,
+        "loss_ok": true,
+        "grad_max_abs": 0.0,
+        "grad_max_rel": 0.0,
+        "grad_mismatches": 0,
+        "grad_coordinates": 1512,
+        "grad_ok": true,
+        "window_keys_equal": true,
+        "mask_equal": true,
+        "coherence_max_abs": 0.0
+      }
+    },
+    {
+      "name": "invariance_weighting_per_record_mse",
+      "ok": true,
+      "detail": {
+        "loss_abs_error": 0.0,
+        "loss_rel_error": 0.0,
+        "loss_ok": true,
+        "grad_max_abs": 0.0,
+        "grad_max_rel": 0.0,
+        "grad_mismatches": 0,
+        "grad_coordinates": 1512,
+        "grad_ok": true,
+        "window_keys_equal": true,
+        "mask_equal": true,
+        "coherence_max_abs": 0.0
+      }
+    },
+    {
+      "name": "diagnosis_A_localizes_window_stage",
+      "ok": true,
+      "detail": {
+        "first_stage": "window_inclusion",
+        "ref_windows": 37,
+        "cand_windows": 26,
+        "loss_ref": 0.047664761648677785,
+        "loss_cand": 0.04602727527804226,
+        "loss_abs": 0.0016374863706355228
+      }
+    },
+    {
+      "name": "diagnosis_B_localizes_frequency_stage",
+      "ok": true,
+      "detail": {
+        "first_stage": "frequency_results",
+        "max_coh_abs": 0.0003133479552847006,
+        "loss_abs": 1.2698448053800881e-05
+      }
+    },
+    {
+      "name": "diagnosis_B2_floor_convention_observed",
+      "ok": true,
+      "detail": {
+        "first_stage": "frequency_results",
+        "mask_ref": [
+          8,
+          12,
+          16,
+          24
+        ],
+        "mask_cand": [
+          8,
+          12,
+          16
+        ],
+        "max_coh_abs": 0.0
+      }
+    },
+    {
+      "name": "diagnosis_C_localizes_gradient_stage",
+      "ok": true,
+      "detail": {
+        "first_stage": "gradient_attribution",
+        "loss_abs": 0.0,
+        "grad_max_abs": 0.0047537720282869655,
+        "grad_max_rel": 1.967887438683358,
+        "spurious": 6,
+        "lost": 1041
+      }
+    },
+    {
+      "name": "no_bulk_copy_or_reconstruction_in_engine",
+      "ok": true,
+      "detail": {
+        "violations": []
+      }
+    }
+  ],
+  "ok": true,
+  "generated_at": "2026-12-10T10:25:55.389063+00:00",
+  "python": "3.11.2"
+}

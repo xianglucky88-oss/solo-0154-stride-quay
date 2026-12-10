@@ -1,4 +1,26 @@
 """CPU reference tensor views and layout-aware operators."""
+from .coherence import (
+    WEIGHT_PER_RECORD_MSE,
+    WEIGHT_RECORD_EQUAL,
+    WEIGHT_WINDOW_EQUAL,
+    BatchResult,
+    CoherenceConfig,
+    Fragment,
+    FragmentSource,
+    ReadAuditor,
+    RecordSpec,
+    TargetPoint,
+    assert_invariance,
+    compare_gradient_maps,
+    config_from_bins,
+    diagnose_against_reference,
+    grid_frequencies,
+    resolve_target_bin,
+    run_coherence_batch,
+    run_sharded_batch,
+    run_whole_reference,
+    WholeRecordSource,
+)
 from .aliasing import overlap
 from .assignment import assign
 from .axis_views import slabs
